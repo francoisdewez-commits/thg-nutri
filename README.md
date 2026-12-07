@@ -10,10 +10,11 @@ Icônes de mains : Phosphor Icons (https://phosphoricons.com), licence MIT, © P
 
 ## Tracker (`/tracker`)
 
-PWA de suivi quotidien des portions, hébergée sur GitHub Pages : https://francoisdewez-commits.github.io/thg-nutri/tracker/
+PWA de suivi, hébergée sur GitHub Pages : https://francoisdewez-commits.github.io/thg-nutri/tracker/
 
-- Cibles importées depuis le calculateur via le lien `#c=paumes.poings.mains.pouces&n=Prénom` (option `&d=défi de la semaine`).
-- Données uniquement en local sur le téléphone (localStorage `thgTrack`). Bouton « Envoyer mon suivi » (fichier JSON partagé par WhatsApp/e-mail), aussi destiné à la reprise dans Hygie.
-- Tableau de bord coach : `/tracker/coach.html` (import des fichiers, données stockées dans le navigateur de la coach).
-- Règles de calcul communes : `tracker/core.js`.
-- QR code généré avec qrcode-generator 1.4.4 (Kazuhiko Arase, MIT).
+- **Portions au quotidien** : cibles importées depuis le calculateur (`#c=paumes.poings.mains.pouces&n=Prénom`), défi coché chaque jour, vue « Ma semaine » à capturer.
+- **Nutrition 102** (`#e=N102-E1` ou code saisi) : bilan hebdo (défi 0-7, énergie/faim/sommeil, ressenti, mot libre, mesures facultatives), « Mon avancement » (régularité, ressentis, habitudes S1/S6/S12, mesures en tendance), image à partager, envoi du fichier à la coach (schéma `thg-n102-suivi/1`, mesures exclues par défaut).
+- **Sauvegarde / restauration** complète, rappel après 4 semaines sans sauvegarde.
+- **Espace coach** : `/tracker/coach.html` (PIN local, import multi-fichiers fusionné par participant + semaine, vue groupe, alertes, fiche participant, résumé d'atelier, export CSV sans mesures, suppression en fin d'édition). Données uniquement dans le navigateur de la coach.
+- Calendriers des éditions : `tracker/editions.js`. Règles de calcul communes : `tracker/core.js`.
+- Aucun serveur, aucun compte. QR code : qrcode-generator 1.4.4 (Kazuhiko Arase, MIT).

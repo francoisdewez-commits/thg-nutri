@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Suivi portions THG</title>
+<title>Suivi THG</title>
 <meta name="theme-color" content="#143229">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,8 +14,9 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+
 :root{--g:#143229;--g2:#0d211b;--gold:#bf9d62;--gold2:#cbb081;--cream:#fbf9f5;--ink:#143229;--mut:#5b665f;--line:#e6e0d4;--ok:#2f6f5a;--warn:#c98a3a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Jost,system-ui,sans-serif}
@@ -104,6 +105,50 @@ p{line-height:1.5}
 .tl{font-size:11px;color:rgba(251,249,245,.6);margin:6px 0 0;line-height:1.4}
 .welcome{padding:22px 4px}
 .welcome h2{font-weight:500;font-size:24px;margin:6px 0 8px}
+
+/* --- module programme --- */
+:root{--deep:#081713;--ink:#16130F;--gold3:#B08948;--soft:#7a7064;--bd:#cfc7bb}
+.ph{background:var(--deep);color:var(--cream);padding:calc(18px + env(safe-area-inset-top)) 20px 20px}
+.ph .kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.ph h1{margin:8px 0 4px;font-size:25px;font-weight:400;line-height:1.2}
+.ph p{margin:0;font-size:14px;font-weight:300;color:rgba(251,249,245,.75)}
+.seg{display:flex;gap:6px;padding:12px 14px 0;max-width:560px;margin:0 auto}
+.seg button{flex:1;padding:10px 0;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:14px;color:var(--mut)}
+.seg button.on{background:var(--g);color:var(--cream);border-color:var(--g)}
+.lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.blk{margin-bottom:22px}
+.g8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex:1}
+.ch{height:44px;border:1px solid var(--bd);background:#fff;font-size:15px;color:var(--ink);border-radius:8px}
+.ch.on{background:var(--g);border-color:var(--g);color:var(--cream)}
+.sc{display:flex;align-items:center;gap:10px;margin-top:10px}
+.sc>span{width:76px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:9px 14px;border:1px solid var(--bd);background:#fff;font-size:14px;border-radius:999px;color:var(--ink)}
+.chip.on{background:var(--g);border-color:var(--g);color:var(--cream)}
+.line{width:100%;border:0;border-bottom:1px solid var(--bd);background:transparent;padding:8px 2px;font:inherit;font-size:16px;color:var(--ink)}
+details.opt{border-top:1px solid #e4ddd2;padding-top:14px}
+details.opt summary{cursor:pointer;font-size:14px;color:var(--soft);list-style:none}
+details.opt summary::-webkit-details-marker{display:none}
+.cta{width:100%;height:52px;border:0;background:var(--g);color:var(--cream);font-size:13px;letter-spacing:.2em;text-transform:uppercase;border-radius:12px}
+.cta2{width:100%;height:46px;border:1px solid var(--g);background:none;color:var(--g);font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-radius:12px;margin-top:8px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:12px 0 4px}
+.ck input{width:20px;height:20px;margin:0;accent-color:var(--g)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:12px;border-bottom:1px solid #d8d0c3}
+.bars>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#5d564c}
+.bars i{display:block;width:100%;border-radius:3px 3px 0 0}
+.blab{display:flex;gap:6px;margin-top:6px}.blab span{flex:1;text-align:center;font-size:11px;color:var(--soft)}
+.rw{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #ece6dc;font-size:15px}
+.lv{font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.lv.decouvre{background:#e4ddd2;color:#5d564c}.lv.entraine{background:#CBB081;color:var(--ink)}.lv.maitrise{background:var(--g);color:var(--cream)}
+.lvb{width:34px;height:34px;border:1px solid var(--bd);background:#fff;border-radius:8px;font-size:13px;color:var(--soft)}
+.lvb.on{background:var(--g);border-color:var(--g);color:var(--cream)}
+.share{background:var(--g);color:var(--cream);padding:16px;border-radius:14px}
+.share .lab{color:var(--gold)}
+.share button{width:100%;height:46px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;border-radius:12px}
+.banner{background:#f3e7d2;border:1px solid #e0c99d;color:#5c4520;border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 12px}
+.banner button{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:13px}
+#cardShot{background:var(--cream);padding:0 0 6px}
 </style>
 </head>
 <body>
@@ -111,161 +156,280 @@ p{line-height:1.5}
 <nav class="tabs" id="tabs">
  <button type="button" data-v="day" class="on">Aujourd'hui</button>
  <button type="button" data-v="week">Ma semaine</button>
+ <button type="button" data-v="prog">Bilan</button>
  <button type="button" data-v="set">Réglages</button>
 </nav>
 <div class="toast" id="toast"></div>
+<script src="editions.js"></script>
 <script src="core.js"></script>
 <script>
 const ART={"palm": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#143229\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#cbb081\" stroke-opacity=\".3\" stroke-width=\"1\"/><g transform=\"translate(21 21) scale(0.2266)\" fill=\"#cbb081\"><path d=\"M188,90a25.8,25.8,0,0,0-14,4.11V60a26,26,0,0,0-40.59-21.51A26,26,0,0,0,82,44V54.11A26,26,0,0,0,42,76v76a86,86,0,0,0,172,0V116A26,26,0,0,0,188,90Zm14,62a74,74,0,0,1-148,0V76a14,14,0,0,1,28,0v44a6,6,0,0,0,12,0V44a14,14,0,0,1,28,0v68a6,6,0,0,0,12,0V60a14,14,0,0,1,28,0v70.39A46.07,46.07,0,0,0,122,176a6,6,0,0,0,12,0,34,34,0,0,1,34-34,6,6,0,0,0,6-6V116a14,14,0,0,1,28,0Z\"/></g></svg>", "fist": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#143229\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#cbb081\" stroke-opacity=\".3\" stroke-width=\"1\"/><g transform=\"translate(21 21) scale(0.2266)\" fill=\"#cbb081\"><path d=\"M200,82H182V64a30,30,0,0,0-54-18A30,30,0,0,0,74,64v0A30,30,0,0,0,26,88v40a102,102,0,0,0,204,0V112A30,30,0,0,0,200,82ZM152,46a18,18,0,0,1,18,18V82H136a14.71,14.71,0,0,0-2,.16V64A18,18,0,0,1,152,46ZM86,64a18,18,0,0,1,36,0v40a18,18,0,0,1-36,0ZM38,88a18,18,0,0,1,36,0v16a18,18,0,0,1-36,0Zm180,40a90,90,0,0,1-180,0h0a30,30,0,0,0,42-6,30,30,0,0,0,45.12,3.3A30.18,30.18,0,0,0,140,139.51,45.92,45.92,0,0,0,122,176a6,6,0,0,0,12,0,34,34,0,0,1,34-34,6,6,0,0,0,0-12H152a18,18,0,0,1-18-18V96a2,2,0,0,1,2-2h64a18,18,0,0,1,18,18Z\"/></g></svg>", "cup": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#143229\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#cbb081\" stroke-opacity=\".3\" stroke-width=\"1\"/><g transform=\"translate(21 21) scale(0.2266)\" fill=\"#cbb081\"><path d=\"M229.12,142.65a22.43,22.43,0,0,0-19.55-3.88l-45.24,10.4A26,26,0,0,0,140,114H89.94a29.78,29.78,0,0,0-21.21,8.79L45.52,146H16A14,14,0,0,0,2,160v40a14,14,0,0,0,14,14H120a6,6,0,0,0,1.46-.18l64-16a7.16,7.16,0,0,0,.89-.3L225.17,181l.33-.15a22.6,22.6,0,0,0,3.62-38.18ZM14,200V160a2,2,0,0,1,2-2H42v44H16A2,2,0,0,1,14,200Zm206.28-30-38.2,16.27L119.26,202H54V154.49l23.21-23.22A17.88,17.88,0,0,1,89.94,126H140a14,14,0,0,1,0,28H112a6,6,0,0,0,0,12h32a6,6,0,0,0,1.34-.15l67-15.41.24-.06A10.6,10.6,0,0,1,220.28,170Z\"/><circle cx=\"112\" cy=\"88\" r=\"22\" fill=\"none\" stroke=\"#cbb081\" stroke-width=\"12\"/><circle cx=\"156\" cy=\"66\" r=\"24\" fill=\"none\" stroke=\"#cbb081\" stroke-width=\"12\"/><circle cx=\"198\" cy=\"92\" r=\"21\" fill=\"none\" stroke=\"#cbb081\" stroke-width=\"12\"/></g></svg>", "thumb": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#143229\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#cbb081\" stroke-opacity=\".3\" stroke-width=\"1\"/><g transform=\"translate(21 21) scale(0.2266)\" fill=\"#cbb081\"><path d=\"M232.49,81.44A22,22,0,0,0,216,74H158V56a38,38,0,0,0-38-38,6,6,0,0,0-5.37,3.32L76.29,98H32a14,14,0,0,0-14,14v88a14,14,0,0,0,14,14H204a22,22,0,0,0,21.83-19.27l12-96A22,22,0,0,0,232.49,81.44ZM30,200V112a2,2,0,0,1,2-2H74v92H32A2,2,0,0,1,30,200ZM225.92,97.24l-12,96A10,10,0,0,1,204,202H86V105.42l37.58-75.17A26,26,0,0,1,146,56V80a6,6,0,0,0,6,6h64a10,10,0,0,1,9.92,11.24Z\"/></g></svg>"};
-const {FAM,iso,today,addDays,monday}=THG;
+const T=THG,{FAM,today,addDays,monday}=T;
 const KEY='thgTrack';
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DOW=['L','M','M','J','V','S','D'];
 const fmtDay=s=>new Date(s+'T12:00:00').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});
 const fmtShort=s=>new Date(s+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'short'});
+const f1=v=>v==null?'–':(Math.round(v*10)/10).toString().replace('.',',');
+const cap=s=>s.replace(/^./,c=>c.toUpperCase());
 
+// ---------- Données ----------
+// D = {v:2, id, name, initiale, edition, t, ch, days:{date:{p,v,c,f,t,d}}, bilans:{lundi:{...}}, hab:{hid:{1,6,12}}, lastBackup}
 let D;
-function load(){try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null}
- if(!D||typeof D!=='object')D={v:1,name:'',t:null,days:{}};if(!D.days)D.days={};if(!D.id){D.id=newId();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}}
 function newId(){try{return crypto.randomUUID()}catch(e){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast("Impossible d'enregistrer sur cet appareil")}}
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),2600)}
+function blank(){return {v:2,id:newId(),name:'',initiale:'',edition:null,t:null,ch:{},days:{},bilans:{},hab:{},lastBackup:null}}
+function normalize(o){const d=Object.assign(blank(),o||{});d.ch=d.ch||{};d.days=d.days||{};d.bilans=d.bilans||{};d.hab=d.hab||{};if(!d.id)d.id=newId();
+ if(o&&o.v!==2){// v1 : énergie et poids notés au jour -> bilans de la semaine
+  const byW={};for(const[k,r]of Object.entries(d.days)){if(r.e||r.w){const m=monday(k);(byW[m]=byW[m]||{e:[],w:[]});if(r.e)byW[m].e.push(r.e);if(r.w)byW[m].w.push(r.w)}delete r.e;delete r.w}
+  for(const[m,x]of Object.entries(byW)){const b=d.bilans[m]||{};if(x.e.length&&b.energie==null)b.energie=Math.round(T.mean(x.e));if(x.w.length&&b.poids==null)b.poids=x.w[x.w.length-1];b.updatedAt=b.updatedAt||new Date().toISOString();d.bilans[m]=b}
+  d.v=2}
+ if(d.edition&&!T.edition(d.edition))d.edition=null;return d}
+function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}D=normalize(o);save(true)}
+function save(silent){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){if(!silent)toast("Impossible d'enregistrer sur cet appareil")}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),2800)}
+const ED=()=>T.edition(D.edition);
+const coachName=()=>(ED()&&ED().coach)||'ta coach';
+// Semaine du programme pour un lundi : {n, w} ou null
+function progWeek(mon){const e=ED();if(!e)return null;const n=T.edWeekOf(e,mon);return n?{n,w:e.semaines[n-1]}:null}
+function defiOf(day){const pw=progWeek(monday(day));return pw?pw.w.defi:(D.ch[monday(day)]||'')}
 
-// Cibles reçues du calculateur : #c=paumes.poings.mains.pouces&n=Prénom
-function readHash(){const h=location.hash.slice(1);if(!h)return;const q=new URLSearchParams(h);const c=(q.get('c')||'').split('.').map(Number);
- if(c.length===4&&c.every(x=>Number.isInteger(x)&&x>=0&&x<=20)){D.t={p:c[0],v:c[1],c:c[2],f:c[3]};const n=q.get('n');if(n)D.name=n.slice(0,40);
-  const td=D.days[today()];if(td)td.t={...D.t};save();toast('Tes portions sont réglées')}
- const dq=q.get('d');if(dq){D.ch=D.ch||{};D.ch[monday(today())]=dq.slice(0,140);save();toast('Défi de la semaine ajouté')}
- history.replaceState(null,'',location.pathname+location.search)}
+// Lien du calculateur ou de la coach : #c=paumes.poings.mains.pouces & n=Prénom & d=défi & e=édition
+function readHash(){const h=location.hash.slice(1);if(!h)return;const q=new URLSearchParams(h);
+ const c=(q.get('c')||'').split('.').map(Number);
+ if(c.length===4&&c.every(x=>Number.isInteger(x)&&x>=0&&x<=20)){D.t={p:c[0],v:c[1],c:c[2],f:c[3]};const td=D.days[today()];if(td)td.t={...D.t};toast('Tes portions sont réglées')}
+ const n=q.get('n');if(n&&!D.name)D.name=n.slice(0,40);
+ const e=q.get('e');if(e){if(T.edition(e)){D.edition=e;toast(`Tu es inscrit·e à ${T.edition(e).nom}`)}else toast(`Code « ${e} » inconnu`)}
+ const dq=q.get('d');if(dq){D.ch[monday(today())]=dq.slice(0,140)}
+ save();history.replaceState(null,'',location.pathname+location.search)}
 
-function tOf(day){const r=D.days[day];return (r&&r.t)||D.t}
-function rec(day){if(!D.days[day])D.days[day]={p:0,v:0,c:0,f:0};return D.days[day]}
-function logged(day){return THG.hasPortions(D.days[day])}
-function empty(r){return !logged0(r)&&!r.d&&!r.e&&!r.w}
-const logged0=THG.hasPortions;
-function chOf(day){return (D.ch||{})[monday(day)]||''}
-// Score d'une famille : 100 % pile sur la cible. Légumes : en faire plus ne pénalise pas.
-const famScore=THG.famScore;
-function dayScore(day){return THG.dayScore(D.days[day],tOf(day))}
+const tOf=day=>{const r=D.days[day];return (r&&r.t)||D.t};
+function rec(day){if(!D.days[day])D.days[day]={p:0,v:0,c:0,f:0,t:D.t?{...D.t}:null};return D.days[day]}
+const logged=day=>T.hasPortions(D.days[day]);
+const empty=r=>!T.hasPortions(r)&&!r.d;
+const dayScore=day=>T.dayScore(D.days[day],tOf(day));
+const hasData=()=>Object.keys(D.days).length+Object.keys(D.bilans).length>0;
+const backupLate=()=>hasData()&&(!D.lastBackup||T.daysBetween(D.lastBackup.slice(0,10),today())>=28);
 
-let view='day',cur=today();
+let view='day',cur=today(),sub='bilan',bWeek=null;
 function ring(p,size){const R=40,L=2*Math.PI*R,v=p==null?0:p;return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(251,249,245,.15)" stroke-width="12"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="#cbb081" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(v*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-family="Jost,sans-serif" font-size="22" font-weight="600" fill="#fbf9f5">${p==null?'–':Math.round(v*100)+'%'}</text></svg>`}
-
 function head(inner){return `<header class="top"><div class="brand"><b>TheHomeGym1410</b><span>Suivi portions</span></div>${inner}</header>`}
+const installCard=`<div class="card"><h3>Installer sur ton téléphone</h3><p class="note" style="margin:0"><b>iPhone</b> : dans Safari, bouton Partager puis « Sur l'écran d'accueil ».<br><b>Android</b> : dans Chrome, menu ⋮ puis « Installer l'application ».</p></div>`;
 
+// ---------- Aujourd'hui ----------
+function vWelcome(){return head('<div class="day"><h1 style="text-align:left">Bienvenue</h1></div>')+`<main><div class="welcome"><h2>Tes portions, au quotidien</h2><p>Ce suivi se règle avec le lien ou le QR code que ta coach t'a donné à la fin de ton calcul de portions. Ouvre ce lien sur ce téléphone et tout se règle tout seul.</p><p class="note">Tu peux aussi entrer tes portions à la main dans Réglages. Tu participes à Nutrition 102 ? Va dans l'onglet Bilan.</p><div class="acts"><button type="button" class="btn" data-go="set">Entrer mes portions</button></div>${installCard.replace('class="card"','class="card" style="margin-top:22px"')}</div></main>`}
 function vDay(){if(!D.t)return vWelcome();
- const t=tOf(cur),r=D.days[cur]||{p:0,v:0,c:0,f:0},sc=dayScore(cur),isT=cur===today();
- let msg='Touche + à chaque portion mangée.';
- if(sc!=null){msg=sc>=.9?'Excellente journée, tu es dans le plan.':sc>=.75?'Belle régularité, continue comme ça.':'Chaque portion notée compte. On vise la régularité, pas la perfection.'}
- let h=head(`<div class="day"><button type="button" class="nav" id="prev" aria-label="Jour précédent">‹</button><h1>${isT?"Aujourd'hui":esc(fmtDay(cur).replace(/^./,c=>c.toUpperCase()))}<small>${isT?esc(fmtDay(cur)):''}</small></h1><button type="button" class="nav" id="next" aria-label="Jour suivant" ${isT?'disabled':''}>›</button></div>
- <div class="score">${ring(sc,84)}<div class="txt"><b>Ta journée</b>${esc(msg)}</div></div>`);
- h+='<main>';
+ const t=tOf(cur)||{},r=D.days[cur]||{p:0,v:0,c:0,f:0},sc=dayScore(cur),isT=cur===today();
+ const msg=sc==null?'Touche + à chaque portion mangée.':sc>=.9?'Excellente journée, tu es dans le plan.':sc>=.75?'Belle régularité, continue comme ça.':'Chaque portion notée compte. On vise la régularité, pas la perfection.';
+ let h=head(`<div class="day"><button type="button" class="nav" id="prev" aria-label="Jour précédent">‹</button><h1>${isT?"Aujourd'hui":esc(cap(fmtDay(cur)))}<small>${isT?esc(fmtDay(cur)):''}</small></h1><button type="button" class="nav" id="next" aria-label="Jour suivant" ${isT?'disabled':''}>›</button></div>
+ <div class="score">${ring(sc,84)}<div class="txt"><b>Ta journée</b>${esc(msg)}</div></div>`)+'<main>';
  for(const[k,ic,lab,sub]of FAM){const n=r[k]||0,tg=t[k]||0;let d='';
-  for(let i=0;i<Math.max(n,tg);i++){d+=`<i class="dot ${i<Math.min(n,tg)?'on':(i>=tg?(k==='v'?'xv':'x'):'')}"></i>`}
+  for(let i=0;i<Math.max(n,tg);i++)d+=`<i class="dot ${i<Math.min(n,tg)?'on':(i>=tg?(k==='v'?'xv':'x'):'')}"></i>`;
   const extra=n>tg?(k==='v'?` · +${n-tg}, bravo`:` · ${n-tg} en plus`):'';
   h+=`<section class="fam">${ART[ic]}<div><h2>${lab} <span>${sub}</span></h2><div class="dots">${d||'<span class="note">Aucune portion prévue</span>'}</div><div class="cnt">${n} / ${tg}${extra}</div></div><div class="btns"><button type="button" class="pm plus" data-k="${k}" data-d="1" aria-label="Ajouter 1 ${lab}">+</button><button type="button" class="pm" data-k="${k}" data-d="-1" aria-label="Retirer 1 ${lab}" ${n?'':'disabled'}>−</button></div></section>`}
- const ch=chOf(cur);
  h+=`<p class="hint">Légumes : en manger plus, c'est toujours bien. Pour le reste, un écart d'une portion un jour n'est pas un échec : c'est la semaine qui compte.</p>`;
- h+=`<section class="card"><h3>Défi de la semaine</h3>${ch?`<p style="margin:0 0 10px">${esc(ch)}</p><button type="button" class="chk ${r.d?'on':''}" id="chk"><span>${r.d?'✓':''}</span>${r.d?"Défi tenu aujourd'hui":"Je l'ai fait aujourd'hui"}</button><button type="button" class="lnk" id="chEdit">Modifier le défi</button>`:`<p class="note" style="margin:0 0 8px">Écris le défi donné en atelier cette semaine.</p><div class="row" style="margin:0"><input class="w" id="chIn" style="width:100%" maxlength="140" placeholder="Ex. un poing de légumes à chaque repas"><button type="button" class="btn" id="chSave">OK</button></div>`}</section>`;
- h+=`<section class="card"><h3>Mon énergie</h3><p class="note" style="margin:0 0 10px">Comment tu te sens aujourd'hui, de 1 (à plat) à 5 (en pleine forme) ?</p><div class="en">${[1,2,3,4,5].map(i=>`<button type="button" class="${r.e===i?'on':''}" data-e="${i}">${i}</button>`).join('')}</div></section>`;
- h+=`<section class="card"><h3>Mon poids <span class="note" style="font-weight:400">facultatif</span></h3><p class="note" style="margin:0 0 8px">Idéalement une fois par semaine, le même jour, le matin à jeun.</p><div class="row" style="margin:0"><input id="wIn" type="text" inputmode="decimal" autocomplete="off" placeholder="kg" value="${r.w?String(r.w).replace('.',','):''}" style="width:110px"><button type="button" class="btn gh" id="wSave">Enregistrer</button></div></section></main>`;
+ const ch=defiOf(cur),pw=progWeek(monday(cur));
+ h+=`<section class="card"><h3>Défi de la semaine${pw?` <span class="note" style="font-weight:400">· S${pw.n}</span>`:''}</h3>${ch?`<p style="margin:0 0 10px">${esc(ch)}</p><button type="button" class="chk ${r.d?'on':''}" id="chk"><span>${r.d?'✓':''}</span>${r.d?"Défi tenu aujourd'hui":"Je l'ai fait aujourd'hui"}</button>${pw?'':'<button type="button" class="lnk" id="chEdit">Modifier le défi</button>'}`:`<p class="note" style="margin:0 0 8px">Écris le défi donné cette semaine.</p><div class="row" style="margin:0"><input class="w" id="chIn" style="width:100%" maxlength="140" placeholder="Ex. un poing de légumes à chaque repas"><button type="button" class="btn" id="chSave">OK</button></div>`}<p class="note" style="margin:10px 0 0">Tes coches remplissent ton bilan du dimanche.</p></section></main>`;
  return h}
 
-function vWelcome(){return head('<div class="day"><h1 style="text-align:left">Bienvenue</h1></div>')+`<main><div class="welcome"><h2>Tes portions, au quotidien</h2><p>Ce suivi se règle avec le lien ou le QR code que ta coach t'a donné à la fin de ton calcul de portions. Ouvre ce lien sur ce téléphone et tout se règle tout seul.</p><p class="note">Tu peux aussi entrer tes portions à la main dans Réglages.</p><div class="acts"><button type="button" class="btn" data-go="set">Entrer mes portions</button></div>
-<div class="card" style="margin-top:22px"><h3>Installer sur ton téléphone</h3><p class="note" style="margin:0"><b>iPhone</b> : dans Safari, bouton Partager puis « Sur l'écran d'accueil ».<br><b>Android</b> : dans Chrome, menu ⋮ puis « Installer l'application ».</p></div></div></main>`}
-
+// ---------- Ma semaine (capture pour le groupe) ----------
 function vWeek(){if(!D.t)return vWelcome();
  const m=monday(cur),days=[...Array(7)].map((_,i)=>addDays(m,i)),td=today();
- const scs=days.map(dayScore),done=scs.filter(x=>x!=null);
- const past=days.filter(d=>d<=td).length;
- const avg=done.length?done.reduce((a,b)=>a+b,0)/Math.max(done.length,1):null;
- const nm=D.name?esc(D.name):'Ma semaine';
- const cell=(v)=>v==null?'<div class="c"></div>':`<div class="c ${v>=.9?'s3':v>=.6?'s2':'s1'}">${Math.round(v*100)}</div>`;
+ const scs=days.map(dayScore),done=scs.filter(x=>x!=null),past=days.filter(d=>d<=td).length;
+ const avg=done.length?T.mean(done):null,pw=progWeek(m);
+ const cell=v=>v==null?'<div class="c"></div>':`<div class="c ${v>=.9?'s3':v>=.6?'s2':'s1'}">${Math.round(v*100)}</div>`;
  let g='<div class="l"></div>'+days.map((d,i)=>`<div class="h ${d===td?'t':''}">${DOW[i]}<br>${new Date(d+'T12:00:00').getDate()}</div>`).join('');
- for(const[k,,lab]of FAM){g+=`<div class="l">${lab.split(' ')[0]}</div>`+days.map(d=>{const r=D.days[d],t=tOf(d);if(!logged(d))return '<div class="c"></div>';const n=r[k]||0,tg=t[k]||0;const s=tg?famScore(k,n,tg):(n?0:1);return `<div class="c ${s>=.99?'s3':s>=.6?'s2':'s1'}">${n}/${tg}</div>`}).join('')}
+ for(const[k,,lab]of FAM){g+=`<div class="l">${lab.split(' ')[0]}</div>`+days.map(d=>{if(!logged(d))return '<div class="c"></div>';const r=D.days[d],t=tOf(d)||{};const n=r[k]||0,tg=t[k]||0;const s=tg?T.famScore(k,n,tg):(n?0:1);return `<div class="c ${s>=.99?'s3':s>=.6?'s2':'s1'}">${n}/${tg}</div>`}).join('')}
  g+=`<div class="l"><b>Score %</b></div>`+scs.map(cell).join('');
  g+=`<div class="l">Défi</div>`+days.map(d=>{const r=D.days[d];return `<div class="c ${r&&r.d?'s3':''}">${r&&r.d?'✓':''}</div>`}).join('');
- g+=`<div class="l">Énergie</div>`+days.map(d=>{const r=D.days[d];return `<div class="c">${r&&r.e?r.e:''}</div>`}).join('');
  const tot={},tgt={};for(const[k]of FAM){tot[k]=0;tgt[k]=0}
- days.filter(d=>logged(d)).forEach(d=>{const r=D.days[d],t=tOf(d);for(const[k]of FAM){tot[k]+=r[k]||0;tgt[k]+=t[k]||0}});
- const ens=days.map(d=>D.days[d]&&D.days[d].e).filter(Boolean),enAvg=ens.length?(ens.reduce((a,b)=>a+b,0)/ens.length):null;
- const chW=chOf(days[0]),chN=days.filter(d=>D.days[d]&&D.days[d].d).length;
- let msg;
- if(avg==null)msg='Note tes portions chaque jour, ta semaine se remplit ici.';
- else if(avg>=.8)msg='Semaine solide. Viser 80 % de régularité, c\'est exactement ce qui fait avancer.';
- else if(avg>=.6)msg='Bonne base. Choisis un repas de la semaine prochaine à caler pile sur tes portions.';
- else msg='Pas grave. Reprends un repas à la fois, la régularité se construit.';
+ days.filter(logged).forEach(d=>{const r=D.days[d],t=tOf(d)||{};for(const[k]of FAM){tot[k]+=r[k]||0;tgt[k]+=t[k]||0}});
+ const chW=defiOf(m),chN=days.filter(d=>D.days[d]&&D.days[d].d).length;
+ const msg=avg==null?'Note tes portions chaque jour, ta semaine se remplit ici.':avg>=.8?"Semaine solide. Viser 80 % de régularité, c'est exactement ce qui fait avancer.":avg>=.6?'Bonne base. Choisis un repas de la semaine prochaine à caler pile sur tes portions.':'Pas grave. Reprends un repas à la fois, la régularité se construit.';
  let h=`<div class="wbar"><button type="button" class="nav" id="pw" aria-label="Semaine précédente">‹</button><span>${esc(fmtShort(days[0]))} – ${esc(fmtShort(days[6]))}</span><button type="button" class="nav" id="nw" aria-label="Semaine suivante" ${addDays(m,7)>td?'disabled':''}>›</button></div>`;
- h+=`<main style="padding-top:8px"><div class="wk" id="shot"><div class="brand"><b>TheHomeGym1410</b><span>Suivi portions</span></div><h2>${nm}</h2><div class="sub">Semaine du ${esc(fmtShort(days[0]))} au ${esc(fmtShort(days[6]))}</div>
- <div class="big"><div class="pc">${avg==null?'–':Math.round(avg*100)+'%'}</div><div class="lb">de régularité<br>${done.length} jour${done.length>1?'s':''} noté${done.length>1?'s':''} sur ${past||7}</div></div>
+ h+=`<main style="padding-top:8px"><div class="wk"><div class="brand"><b>TheHomeGym1410</b><span>${pw?'Nutrition 102 · S'+pw.n:'Suivi portions'}</span></div><h2>${D.name?esc(D.name):'Ma semaine'}</h2><div class="sub">Semaine du ${esc(fmtShort(days[0]))} au ${esc(fmtShort(days[6]))}</div>
+ <div class="big"><div class="pc">${avg==null?'–':Math.round(avg*100)+'%'}</div><div class="lb">de régularité sur les portions<br>${done.length} jour${done.length>1?'s':''} noté${done.length>1?'s':''} sur ${past||7}</div></div>
  <div class="grid">${g}</div>
  <div class="leg"><span><i style="background:#cbb081"></i>pile dans le plan</span><span><i style="background:rgba(203,176,129,.55)"></i>proche</span><span><i style="background:rgba(203,176,129,.25)"></i>à retravailler</span></div>
  <div class="tots">${FAM.map(([k,ic,lab])=>`<div>${ART[ic]}<b>${tot[k]}<small>/${tgt[k]}</small></b><span>${lab.toLowerCase()}</span></div>`).join('')}</div>
  <p class="tl">Totaux des jours notés : sur la semaine, un jour au-dessus se compense par un jour en dessous.</p>
  ${chW?`<div class="msg"><b style="color:var(--gold2)">Défi :</b> ${esc(chW)} · <b>${chN}/7</b></div>`:''}
- ${enAvg!=null?`<div class="msg" style="border:0;padding-top:0;margin-top:6px">Énergie moyenne : <b>${enAvg.toFixed(1).replace('.',',')} / 5</b></div>`:''}
  <div class="msg">${esc(msg)}</div></div>
- <p class="hint">Fais une capture d'écran de ce cadre pour la partager dans le groupe ou avec ta coach. Ton poids n'y apparaît pas : il reste en dessous, pour toi.</p>${sendCard()}${weightCard()}</main>`;
+ <p class="hint">Fais une capture d'écran de ce cadre pour la partager dans le groupe ou avec ta coach.</p></main>`;
  return h}
 
-function sendCard(){return `<div class="card"><h3>Envoyer à ma coach</h3><p class="note" style="margin:0 0 10px">Envoie ton suivi complet (portions, défi, énergie, poids) à ta coach, par WhatsApp ou par e-mail. Elle l'importe dans son tableau de bord pour suivre tes progrès.</p><button type="button" class="btn" id="send">Envoyer mon suivi</button></div>`}
-function exportFile(){const nm=(D.name||'client').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/\s+/g,'-')||'client';
- const body=JSON.stringify({app:'thg-suivi-portions',v:1,exportedAt:new Date().toISOString(),id:D.id,name:D.name||'',t:D.t,ch:D.ch||{},days:D.days});
- return new File([body],`suivi-${nm}-${today()}.json`,{type:'application/json'})}
+// ---------- Bilan & avancement ----------
+// Semaines du parcours pour la régularité : édition = ses semaines ; sinon les lundis ayant un bilan.
+function myWeeks(){const e=ED();if(e)return T.edWeeks(e).map(w=>({key:w.lundi,lundi:w.lundi,vacances:!!w.vacances,n:w.n}));
+ return Object.keys(D.bilans).sort().map(l=>({key:l,lundi:l,vacances:false}))}
+function bilanList(){return Object.entries(D.bilans).map(([l,b])=>({...b,lundi:l,semaine:progWeek(l)?progWeek(l).n:null})).sort((a,b)=>a.lundi<b.lundi?-1:1)}
+
+function vSetup(){const e=ED();return `<main style="padding-top:16px"><div class="card"><h3>Paramétrer mon suivi</h3><p class="note" style="margin:0 0 6px">Une seule fois. Tes réponses restent sur ton téléphone.</p>
+ <div class="row"><label for="su_n">Prénom</label><input class="w" id="su_n" value="${esc(D.name)}" maxlength="40" autocomplete="given-name" required></div>
+ <div class="row"><label for="su_i">Initiale du nom</label><input id="su_i" value="${esc(D.initiale)}" maxlength="2" autocomplete="off"></div>
+ <div class="row"><label for="su_e">Code édition <span class="note">si tu participes à Nutrition 102</span></label><input id="su_e" style="width:120px;text-transform:uppercase" value="${esc(D.edition||'')}" placeholder="N102-E1" autocomplete="off"></div>
+ <p class="note" style="margin:0">Le code est sur le QR code donné en atelier : le scanner remplit ce champ tout seul.</p>
+ <div class="acts"><button type="button" class="btn" id="su_ok">Commencer</button></div></div></main>`}
+
+function vBilan(){const e=ED(),td=today();const opens=T.openMondays(td).filter(m=>!e||progWeek(m));
+ if(!opens.length){let when='';if(e){const ws=T.edWeeks(e);const nx=ws.find(w=>addDays(w.lundi,6)>=td);when=nx?`Ton prochain bilan s'ouvrira le ${fmtDay(addDays(nx.lundi,6))}.`:'Le programme est terminé : bravo pour ces 12 semaines.'}else when=`Ton prochain bilan s'ouvrira dimanche ${fmtShort(addDays(monday(td),6))}.`;
+  return `<main style="padding-top:16px"><div class="card"><h3>Pas de bilan à faire pour l'instant</h3><p class="note" style="margin:0">${esc(when)} Un bilan s'ouvre le dimanche et reste modifiable jusqu'au dimanche suivant.</p></div>${sendCard()}</main>`}
+ if(!bWeek||!opens.includes(bWeek))bWeek=opens.find(m=>!D.bilans[m])||opens[0];
+ const m=bWeek,pw=progWeek(m),b=readDraft(),defi=defiOf(m);
+ const ticks=[...Array(7)].filter((_,i)=>D.days[addDays(m,i)]&&D.days[addDays(m,i)].d).length;
+ const jt=b.joursTenus!=null?b.joursTenus:(ticks||null);
+ const sc=(k,l)=>`<div class="sc"><span>${l}</span><div class="g5">${[1,2,3,4,5].map(i=>`<button type="button" class="ch ${b[k]===i?'on':''}" data-s="${k}" data-v="${i}" aria-label="${l} ${i}">${i}</button>`).join('')}</div></div>`;
+ return `<div class="ph"><div class="kick">${pw?`Nutrition 102 · Semaine ${pw.n}`:'Bilan de la semaine'}</div><h1>Ton bilan de la semaine</h1><p>Moins d'une minute. Tes réponses restent sur ton téléphone.</p></div>
+ <main style="padding-top:18px">${opens.length>1?`<div class="chips" style="margin-bottom:16px">${opens.map(x=>`<button type="button" class="chip ${x===m?'on':''}" data-bw="${x}">${progWeek(x)?'S'+progWeek(x).n:'Sem. du '+esc(fmtShort(x))}${D.bilans[x]?' ✓':''}</button>`).join('')}</div>`:''}
+ ${pw&&pw.w.vacances?`<div class="banner">Semaine de vacances : ton bilan est facultatif, elle ne compte pas comme manquée.</div>`:''}
+ <div class="blk"><div class="lab">Défi de la semaine</div><div style="font-size:16px;margin:4px 0 10px">${defi?esc(defi):'<span class="note">Pas de défi noté cette semaine</span>'}</div>
+ <div style="font-size:14px;margin-bottom:8px">Combien de jours l'as-tu tenu ?${ticks?` <span class="note">(${ticks} coché${ticks>1?'s':''} dans l'app)</span>`:''}</div>
+ <div class="g8">${[0,1,2,3,4,5,6,7].map(i=>`<button type="button" class="ch ${jt===i?'on':''}" data-j="${i}">${i}</button>`).join('')}</div></div>
+ <div class="blk"><div class="lab">Cette semaine, de 1 à 5</div>${sc('energie','Énergie')}${sc('faim','Faim')}${sc('sommeil','Sommeil')}<p class="note" style="margin:8px 0 0">1 = très bas, 5 = très bon. Faim : 1 = difficile à gérer, 5 = bien gérée.</p></div>
+ <div class="blk"><div class="lab" style="margin-bottom:8px">Je me sens…</div><div class="chips">${T.RESSENTIS.map(x=>`<button type="button" class="chip ${b.ressenti===x?'on':''}" data-r="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+ <label style="display:block;font-size:13px;color:var(--soft);margin:12px 0 4px" for="b_mot">Un mot de plus ? (facultatif)</label><input id="b_mot" class="line" maxlength="80" value="${esc(b.mot||'')}"></div>
+ <details class="opt blk" ${b._open||b.poids||b.taille?'open':''}><summary>+ Mesures (facultatif)</summary><p class="note" style="margin:8px 0">Facultatif, pour voir une tendance, pas un objectif.</p>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label for="b_p" style="font-size:13px">Poids (kg)</label><input id="b_p" class="line" inputmode="decimal" value="${esc(b._p!=null?b._p:b.poids!=null?String(b.poids).replace('.',','):'')}"></div><div><label for="b_t" style="font-size:13px">Tour de taille (cm)</label><input id="b_t" class="line" inputmode="decimal" value="${esc(b._t!=null?b._t:b.taille!=null?String(b.taille).replace('.',','):'')}"></div></div></details>
+ <label class="ck"><input type="checkbox" id="b_inc" ${b._inc?'checked':''}> <span>Inclure mes mesures (poids, tour de taille) dans l'envoi à ${esc(coachName())}</span></label>
+ <button type="button" class="cta" id="b_send">Enregistrer et envoyer à ${esc(coachName())}</button>
+ <button type="button" class="cta2" id="b_save">Enregistrer seulement</button>
+ <p class="note" style="text-align:center;margin:12px 0 0">Tes réponses restent sur ton téléphone. Elles ne partent que quand tu les envoies.</p>
+ ${backupLate()?backupBanner():''}</main>`}
+
+let draft=null; // réponses en cours du bilan affiché
+function readDraft(){const m=bWeek;const b=Object.assign({},D.bilans[m]||{},draft&&draft.m===m?draft.b:{});return b}
+function numIn(id){const v=$(id)&&$(id).value.trim();if(!v)return null;const x=parseFloat(v.replace(',','.'));return Number.isFinite(x)?Math.round(x*10)/10:NaN}
+function saveBilan(){const m=bWeek;const b=readDraft();for(const k of['_p','_t','_inc','_open'])delete b[k];
+ const ticks=[...Array(7)].filter((_,i)=>D.days[addDays(m,i)]&&D.days[addDays(m,i)].d).length;
+ if(b.joursTenus==null)b.joursTenus=ticks||null;
+ if(b.joursTenus==null){toast('Indique combien de jours tu as tenu le défi (0 à 7)');return false}
+ const p=numIn('b_p'),t=numIn('b_t');
+ if(Number.isNaN(p)||(p!=null&&(p<30||p>250))){toast('Poids : un nombre en kg, par ex. 72,5');return false}
+ if(Number.isNaN(t)||(t!=null&&(t<40||t>200))){toast('Tour de taille : un nombre en cm, par ex. 84');return false}
+ b.poids=p;b.taille=t;b.mot=($('b_mot').value||'').trim().slice(0,80);b.updatedAt=new Date().toISOString();
+ D.bilans[m]=b;draft=null;save();return true}
+
+function hasMeasures(){return Object.values(D.bilans).some(b=>b.poids!=null||b.taille!=null)}
+function vAvanc(){const e=ED(),td=today(),bl=bilanList(),ws=myWeeks();
+ const reg=T.regularity(ws,D.bilans,td);
+ const shown=e?T.edWeeks(e).filter(w=>w.lundi<=td):bl.slice(-8).map(b=>({lundi:b.lundi,n:null}));
+ const done=e?shown.length:bl.length;
+ const bars=shown.map(w=>{const b=D.bilans[w.lundi],v=b&&b.joursTenus!=null?b.joursTenus:null,vac=e&&w.vacances;
+  return `<div><span>${v==null?(vac?'vac.':''):v}</span><i style="height:${v==null?2:Math.max(2,Math.round(v/7*90))}px;background:${v==null?'#e4ddd2':v>=5?'#143229':'#BF9D62'}"></i></div>`}).join('');
+ const blabs=shown.map(w=>`<span>${w.n?'S'+w.n:esc(fmtShort(w.lundi).replace(/\.$/,''))}</span>`).join('');
+ const tr=k=>T.trend(bl.map(b=>b[k]));
+ const feel=[['energie','Énergie'],['faim','Faim'],['sommeil','Sommeil']].map(([k,l])=>{const x=tr(k);return `<div class="rw"><div style="width:78px">${l}</div><div style="flex:1;color:#5d564c">${x.moy==null?'–':`<b style="color:var(--g);font-weight:600">${f1(x.moy)}</b> / 5`}</div><div style="font-size:13px;color:var(--gold3)">${x.dir==='hausse'?'↗ en hausse':x.dir==='baisse'?'↘ en baisse':x.dir==='stable'?'→ stable':''}</div></div>`}).join('');
+ let habs='';if(e){const pts=T.POINTS,cp=[...pts].reverse().find(p=>{const w=T.edWeeks(e)[p-1];return w&&w.lundi<=td});
+  habs=`<div class="blk"><div class="lab" style="margin-bottom:6px">Mes habitudes · S1 → S6 → S12</div>${cp?`<p class="note" style="margin:0 0 8px">Point S${cp} : coche ton niveau pour chaque habitude. D je découvre · E je m'entraîne · M je maîtrise.</p>`:''}
+  ${e.habitudes.map(h=>{const lv=D.hab[h.id]||{};const path=pts.map(p=>lv[p]?`<span class="lv ${lv[p]}">${T.NIVEAUX.find(n=>n[0]===lv[p])[2]}</span>`:'<span class="note">·</span>').join(' <span class="note">→</span> ');
+   return `<div class="rw" style="flex-wrap:wrap"><div style="flex:1;min-width:150px;font-size:14px">${esc(h.libelle)}</div><div>${path}</div>${cp?`<div style="width:100%;display:flex;gap:6px;justify-content:flex-end;margin-top:6px">${T.NIVEAUX.map(n=>`<button type="button" class="lvb ${lv[cp]===n[0]?'on':''}" data-h="${h.id}" data-p="${cp}" data-l="${n[0]}" aria-label="${esc(h.libelle)} : ${n[1]}">${n[2]}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`}
+ const ser=k=>bl.map(b=>({idx:T.weekIdx(b),val:b[k]}));
+ const mt=k=>T.measureTrend(ser(k),k==='poids'?.3:.5);
+ const mtx=(x,u)=>x==null?'pas assez de données':x.stable?'stable':`${x.delta>0?'+':'−'}${f1(Math.abs(x.delta))} ${u}`;
+ const meas=hasMeasures()?`<div class="card"><div class="lab">Mesures (facultatif) · tendance sur 4 semaines</div><div style="display:flex;gap:24px;margin-top:8px"><div><div style="font-size:22px;font-weight:300">${mtx(mt('taille'),'cm')}</div><div class="note">tour de taille</div></div><div><div style="font-size:22px;font-weight:300">${mtx(mt('poids'),'kg')}</div><div class="note">poids</div></div></div><p class="note" style="margin:8px 0 0">Visible seulement par toi. Pas dans l'image partagée.</p></div>`:'';
+ return `<div id="cardShot"><div class="ph"><div class="kick">${e?'Nutrition 102 · Mon avancement':'Mon avancement'}</div><h1>${esc(D.name||'Toi')}, ${e?`tes ${done} première${done>1?'s':''} semaine${done>1?'s':''}`:'tes dernières semaines'}</h1></div>
+ <main style="padding-top:18px"><div class="blk"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="lab">Régularité · jours tenus sur 7</div><div style="font-size:30px;font-weight:300;color:var(--g)">${reg.taux==null?'–':Math.round(reg.taux*100)+'&nbsp;%'}</div></div>
+ ${shown.length?`<div class="bars">${bars}</div><div class="blab">${blabs}</div>`:'<p class="note">Ton premier bilan remplira ce graphique.</p>'}
+ <p class="note" style="margin:10px 0 0">Objectif visé : 5 jours sur 7 (environ 70 %).${e?' Les semaines de vacances ne comptent pas.':''}</p></div>
+ <div class="blk"><div class="lab" style="margin-bottom:4px">Mon ressenti · 4 dernières semaines</div>${feel}</div>${habs}</main></div>
+ <main style="padding-top:0">${meas}<div class="share"><div class="lab">À partager</div><p style="margin:6px 0 12px;font-size:15px;font-weight:300;line-height:1.5">Envoie cette image dans le groupe avant l'atelier. Tes mesures n'y sont pas.</p><button type="button" id="shareAv">Partager mon avancement</button></div>${sendCard()}</main>`}
+
+function sendCard(){return `<div class="card" style="margin-top:12px"><h3>Envoyer à ${esc(coachName())}</h3><p class="note" style="margin:0 0 8px">Un fichier avec tous tes bilans depuis le début : si un envoi se perd, le suivant rattrape tout.</p>
+ <label class="ck" style="margin-top:0"><input type="checkbox" id="s_inc"> <span>Inclure mes mesures (poids, tour de taille)</span></label><button type="button" class="btn" id="s_send">Envoyer mon bilan à ${esc(coachName())}</button></div>`}
+function backupBanner(){return `<div class="banner" style="margin-top:14px">Pas de sauvegarde de ton suivi depuis 4 semaines. <button type="button" data-backup>Sauvegarder maintenant</button></div>`}
+
+// ---------- Export / partage / sauvegarde ----------
+const slug=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9-]/g,'');
+function exportFile(withMeasures){const e=ED(),bl=bilanList();
+ const lastN=bl.length?bl[bl.length-1].semaine:null;
+ const mons=[...new Set(Object.keys(D.days).filter(logged).map(monday))].sort();
+ const body={schema:'thg-n102-suivi/1',edition:D.edition||null,participant:{id:D.id,prenom:D.name||'',initiale:D.initiale||''},exportedAt:new Date().toISOString(),
+  bilans:bl.map(b=>({semaine:b.semaine,lundi:b.lundi,joursTenus:b.joursTenus??null,energie:b.energie??null,faim:b.faim??null,sommeil:b.sommeil??null,ressenti:b.ressenti||null,mot:b.mot||'',poids:withMeasures?(b.poids??null):null,taille:withMeasures?(b.taille??null):null,updatedAt:b.updatedAt||null})),
+  mesuresIncluses:!!withMeasures,
+  habitudes:e?e.habitudes.map(h=>({id:h.id,S1:(D.hab[h.id]||{})[1]||null,S6:(D.hab[h.id]||{})[6]||null,S12:(D.hab[h.id]||{})[12]||null})):[],
+  portions:{cibles:D.t||null,semaines:mons.map(m=>T.portionsWeek(D,m))}};
+ const nm=slug(D.name)||'participant';
+ const fn=D.edition?`${D.edition}_${nm}_S${lastN||0}.json`:`suivi_${nm}_${today()}.json`;
+ return new File([JSON.stringify(body)],fn,{type:'application/json'})}
 function download(file){const u=URL.createObjectURL(file);const x=document.createElement('a');x.href=u;x.download=file.name;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
-async function sendToCoach(){const file=exportFile();
- if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Mon suivi portions THG'});return}catch(e){if(e&&e.name==='AbortError')return}}
- download(file);toast('Fichier enregistré : envoie-le à ta coach par WhatsApp ou e-mail')}
-function weightCard(){const pts=Object.keys(D.days).filter(d=>D.days[d].w).sort().map(d=>[d,+D.days[d].w]);
- if(!pts.length)return `<div class="card"><h3>Mon poids</h3><p class="note" style="margin:0">Note ton poids une fois par semaine dans l'onglet Aujourd'hui, ta courbe apparaîtra ici.</p></div>`;
- // moyenne par semaine, 12 dernières semaines
- const wk={};pts.forEach(([d,w])=>{const m=monday(d);(wk[m]=wk[m]||[]).push(w)});const ks=Object.keys(wk).sort().slice(-12),vs=ks.map(k=>wk[k].reduce((a,b)=>a+b,0)/wk[k].length);
- const W=320,H=120,px=28,py=14,mn=Math.min(...vs),mx=Math.max(...vs),rg=Math.max(mx-mn,1);
- const X=i=>ks.length<2?W/2:px+i*(W-2*px)/(ks.length-1),Y=v=>py+(mx-v)/rg*(H-2*py);
- const line=vs.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
- const f1=v=>v.toFixed(1).replace('.',',');const dlt=vs.length>1?vs[vs.length-1]-vs[0]:0;
- return `<div class="card"><h3>Mon poids</h3><p class="note" style="margin:0 0 6px">Moyenne par semaine. Dernière : <b>${f1(vs[vs.length-1])} kg</b>${vs.length>1?` · ${dlt>0?'+':dlt<0?'−':''}${f1(Math.abs(dlt))} kg depuis le ${esc(fmtShort(ks[0]))}`:''}</p>
- <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" aria-label="Courbe de poids"><path d="${line}" fill="none" stroke="#143229" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${vs.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.5" fill="#bf9d62"/>`).join('')}<text x="2" y="${py+4}" font-size="10" fill="#5b665f" font-family="Jost,sans-serif">${f1(mx)}</text><text x="2" y="${H-py+4}" font-size="10" fill="#5b665f" font-family="Jost,sans-serif">${f1(mn)}</text></svg>
- <p class="note" style="margin:6px 0 0">Le poids varie d'un jour à l'autre (eau, sel, cycle, entraînement). Regarde la tendance sur plusieurs semaines, pas un chiffre isolé.</p></div>`}
+async function shareFile(file,title,fallbackMsg){if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title});return true}catch(e){if(e&&e.name==='AbortError')return false}}
+ download(file);toast(fallbackMsg);return true}
+async function sendToCoach(withM){if(!D.name){toast("Indique d'abord ton prénom dans Réglages");return}
+ if(!Object.keys(D.bilans).length&&!Object.keys(D.days).length){toast('Rien à envoyer pour l’instant');return}
+ await shareFile(exportFile(withM),'Mon bilan Nutrition 102',`Fichier enregistré : envoie-le à ${coachName()} par WhatsApp ou e-mail`)}
+function backup(){const f=new File([JSON.stringify({app:'thg-suivi-sauvegarde',savedAt:new Date().toISOString(),...D})],`sauvegarde-suivi-${slug(D.name)||'THG'}-${today()}.json`,{type:'application/json'});
+ D.lastBackup=new Date().toISOString();save();download(f);toast('Sauvegarde téléchargée : garde ce fichier en lieu sûr')}
+function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function shareAvancement(){const el=$('cardShot');if(!el)return;
+ try{if(!self.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+  el.querySelectorAll('.lvb').forEach(b=>b.parentElement.style.display='none');
+  const cv=await html2canvas(el,{backgroundColor:'#FBF9F5',scale:2});
+  el.querySelectorAll('.lvb').forEach(b=>b.parentElement.style.display='');
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  await shareFile(new File([blob],`avancement-${slug(D.name)||'THG'}.png`,{type:'image/png'}),'Mon avancement','Image enregistrée : poste-la dans le groupe')}
+ catch(e){el.querySelectorAll('.lvb').forEach(b=>b.parentElement.style.display='');toast("Partage impossible ici : fais une capture d'écran du haut de la page")}}
 
+// ---------- Réglages ----------
 function vSet(){const t=D.t||{p:0,v:0,c:0,f:0};
- return head('<div class="day"><h1 style="text-align:left">Réglages</h1></div>')+`<main style="padding-top:16px"><div class="card"><h3>Mes portions par jour</h3><p class="note" style="margin:0 0 4px">Normalement réglées par le lien de ta coach. Un changement s'applique à partir d'aujourd'hui, les jours passés gardent leurs cibles.</p>
- <div class="row"><label for="nm">Prénom</label><input class="w" id="nm" value="${esc(D.name||'')}" maxlength="40" autocomplete="given-name"></div>
- ${FAM.map(([k,,lab,sub])=>`<div class="row"><label for="t_${k}">${lab} <span class="note">${sub}</span></label><input id="t_${k}" type="number" inputmode="numeric" min="0" max="20" value="${t[k]}"></div>`).join('')}
- <div class="acts"><button type="button" class="btn" id="saveT">Enregistrer</button></div></div>
- <div class="card"><h3>Mes données</h3><p class="note" style="margin:0">Ton suivi reste uniquement sur ce téléphone, rien n'est envoyé. Si tu changes de téléphone, garde une sauvegarde.</p>
- <div class="acts"><button type="button" class="btn gh" id="exp">Sauvegarder</button><button type="button" class="btn gh" id="imp">Restaurer</button><input type="file" id="impF" accept="application/json,.json" class="hide"></div></div>
- <div class="card"><h3>Installer sur ton téléphone</h3><p class="note" style="margin:0"><b>iPhone</b> : dans Safari, bouton Partager puis « Sur l'écran d'accueil ».<br><b>Android</b> : dans Chrome, menu ⋮ puis « Installer l'application ».</p></div>
- <div class="card"><h3>Tout effacer</h3><p class="note" style="margin:0 0 8px">Supprime tes portions et tout ton historique de ce téléphone.</p><button type="button" class="btn gh" id="wipe">Effacer mon suivi</button><span id="wipeQ" class="hide"> <button type="button" class="btn" id="wipeY" style="background:#a33;border-color:#a33">Oui, tout effacer</button></span></div></main>`}
+ return head('<div class="day"><h1 style="text-align:left">Réglages</h1></div>')+`<main style="padding-top:16px">${backupLate()?backupBanner():''}
+ <div class="card"><h3>Moi</h3>
+ <div class="row"><label for="nm">Prénom</label><input class="w" id="nm" value="${esc(D.name)}" maxlength="40" autocomplete="given-name"></div>
+ <div class="row"><label for="ini">Initiale du nom</label><input id="ini" value="${esc(D.initiale)}" maxlength="2"></div>
+ <div class="row"><label for="edc">Code édition</label><input id="edc" style="width:120px;text-transform:uppercase" value="${esc(D.edition||'')}" placeholder="aucun"></div>
+ ${ED()?`<p class="note" style="margin:0">${esc(ED().nom)} · coach : ${esc(ED().coach)}</p>`:''}</div>
+ <div class="card"><h3>Mes portions par jour</h3><p class="note" style="margin:0 0 4px">Normalement réglées par le lien de ta coach. Un changement s'applique à partir d'aujourd'hui, les jours passés gardent leurs cibles.</p>
+ ${FAM.map(([k,,lab,sub])=>`<div class="row"><label for="t_${k}">${lab} <span class="note">${sub}</span></label><input id="t_${k}" type="number" inputmode="numeric" min="0" max="20" value="${t[k]}"></div>`).join('')}</div>
+ <div class="acts" style="margin:0 0 14px"><button type="button" class="btn" id="saveT">Enregistrer</button></div>
+ <div class="card"><h3>Mes données</h3><p class="note" style="margin:0">Ton suivi reste uniquement sur ce téléphone. Sauvegarde-le pour pouvoir le restaurer sur un nouveau téléphone ou navigateur.${D.lastBackup?` Dernière sauvegarde : ${esc(fmtShort(D.lastBackup.slice(0,10)))}.`:''}</p>
+ <div class="acts"><button type="button" class="btn gh" data-backup>Sauvegarder mes données</button><button type="button" class="btn gh" id="imp">Restaurer</button><input type="file" id="impF" accept="application/json,.json" class="hide"></div></div>
+ ${installCard}
+ <div class="card"><h3>Tout effacer</h3><p class="note" style="margin:0 0 8px">Supprime tes portions, tes bilans et tout ton historique de ce téléphone.</p><button type="button" class="btn gh" id="wipe">Effacer mon suivi</button><span id="wipeQ" class="hide"> <button type="button" class="btn" id="wipeY" style="background:#a33;border-color:#a33">Oui, tout effacer</button></span></div></main>`}
 
-function render(){const a=$('app');a.innerHTML=view==='day'?vDay():view==='week'?vWeek():vSet();
+// ---------- Rendu ----------
+function render(){const a=$('app');
+ if(view==='prog'){const needSetup=!D.name;
+  a.innerHTML=needSetup?head('<div class="day"><h1 style="text-align:left">Mon bilan</h1></div>')+vSetup():`<div class="seg" style="padding-top:calc(12px + env(safe-area-inset-top))"><button type="button" class="${sub==='bilan'?'on':''}" data-sub="bilan">Bilan</button><button type="button" class="${sub==='av'?'on':''}" data-sub="av">Mon avancement</button></div>`+(sub==='av'?vAvanc():vBilan())}
+ else a.innerHTML=view==='day'?vDay():view==='week'?vWeek():vSet();
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('prev',()=>{cur=addDays(cur,-1);render()});on('next',()=>{if(cur<today()){cur=addDays(cur,1);render()}});
  on('pw',()=>{cur=addDays(monday(cur),-7);render()});on('nw',()=>{const n=addDays(monday(cur),7);cur=n>today()?today():n;render()});
  a.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{view=b.dataset.go;render()});
- a.querySelectorAll('.pm').forEach(b=>b.onclick=()=>{const r=rec(cur);if(!r.t)r.t={...D.t};r[b.dataset.k]=Math.max(0,(r[b.dataset.k]||0)+(+b.dataset.d));
+ a.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{sub=b.dataset.sub;render();scrollTo({top:0})});
+ a.querySelectorAll('[data-backup]').forEach(b=>b.onclick=()=>{backup();render()});
+ a.querySelectorAll('.pm').forEach(b=>b.onclick=()=>{const r=rec(cur);if(!r.t)r.t=D.t?{...D.t}:null;r[b.dataset.k]=Math.max(0,(r[b.dataset.k]||0)+(+b.dataset.d));
   if(empty(r))delete D.days[cur];save();if(navigator.vibrate)navigator.vibrate(8);render()});
- const upd=f=>{const r=rec(cur);if(!r.t)r.t={...D.t};f(r);if(empty(r))delete D.days[cur];save();render()};
- on('chk',()=>upd(r=>{r.d=!r.d}));
- a.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>upd(r=>{const v=+b.dataset.e;r.e=r.e===v?0:v}));
- on('wSave',()=>{const v=parseFloat(String($('wIn').value).replace(',','.'));if($('wIn').value===''){upd(r=>{delete r.w});return}
-  if(!(v>=30&&v<=250)){toast('Entre un poids en kg, par ex. 72,5');return}upd(r=>{r.w=Math.round(v*10)/10});toast('Poids enregistré')});
- on('chSave',()=>{const v=$('chIn').value.trim();if(!v)return;D.ch=D.ch||{};D.ch[monday(cur)]=v.slice(0,140);save();render()});
- on('chEdit',()=>{D.ch=D.ch||{};delete D.ch[monday(cur)];save();render()});
+ on('chk',()=>{const r=rec(cur);r.d=!r.d;if(empty(r))delete D.days[cur];save();render()});
+ on('chSave',()=>{const v=$('chIn').value.trim();if(!v)return;D.ch[monday(cur)]=v.slice(0,140);save();render()});
+ on('chEdit',()=>{delete D.ch[monday(cur)];save();render()});
+ // configuration
+ on('su_ok',()=>{const n=$('su_n').value.trim();if(!n){toast('Ton prénom est obligatoire');return}const c=$('su_e').value.trim().toUpperCase();
+  if(c&&!T.edition(c)){toast(`Code « ${c} » inconnu. Vérifie auprès de ta coach.`);return}D.name=n.slice(0,40);D.initiale=$('su_i').value.trim().slice(0,2).toUpperCase();D.edition=c||null;save();render()});
+ // bilan
+ const dr=()=>{if(!draft||draft.m!==bWeek)draft={m:bWeek,b:{}};return draft.b};
+ a.querySelectorAll('[data-bw]').forEach(b=>b.onclick=()=>{bWeek=b.dataset.bw;draft=null;render()});
+ const keepInputs=()=>{const d=dr();if($('b_mot'))d.mot=$('b_mot').value;const p=$('b_p'),t=$('b_t');if(p)d._p=p.value;if(t)d._t=t.value;const inc=$('b_inc');if(inc)d._inc=inc.checked;const op=a.querySelector('details.opt');if(op)d._open=op.open};
+ const pick=(k,v)=>{keepInputs();const d=dr();const curV=readDraft()[k];d[k]=(curV===v&&k!=='joursTenus')?null:v;render()};
+ a.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>pick('joursTenus',+b.dataset.j));
+ a.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>pick(b.dataset.s,+b.dataset.v));
+ a.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>pick('ressenti',b.dataset.r));
+ on('b_save',()=>{keepInputs();if(saveBilan()){toast('Bilan enregistré');render()}});
+ on('b_send',async()=>{const inc=$('b_inc').checked;keepInputs();if(saveBilan()){render();await sendToCoach(inc)}});
+ on('s_send',()=>sendToCoach($('s_inc').checked));
+ on('shareAv',shareAvancement);
+ a.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{const h=b.dataset.h,p=b.dataset.p;D.hab[h]=D.hab[h]||{};D.hab[h][p]=D.hab[h][p]===b.dataset.l?null:b.dataset.l;save();render()});
+ // réglages
  on('saveT',()=>{const t={};for(const[k]of FAM){const v=Math.round(+$('t_'+k).value);t[k]=Number.isFinite(v)?Math.min(20,Math.max(0,v)):0}
-  D.t=t;D.name=$('nm').value.trim().slice(0,40);const td=D.days[today()];if(td)td.t={...t};save();toast('Portions enregistrées');view='day';cur=today();render()});
-on('send',sendToCoach);
- on('exp',()=>download(exportFile()));
+  const c=$('edc').value.trim().toUpperCase();if(c&&!T.edition(c)){toast(`Code « ${c} » inconnu`);return}
+  D.t=t;D.name=$('nm').value.trim().slice(0,40);D.initiale=$('ini').value.trim().slice(0,2).toUpperCase();D.edition=c||null;const td=D.days[today()];if(td)td.t={...t};save();toast('Enregistré');view='day';cur=today();render()});
  on('imp',()=>$('impF').click());
- const f=$('impF');if(f)f.onchange=()=>{const file=f.files[0];if(!file)return;file.text().then(tx=>{const o=JSON.parse(tx);if(!o||typeof o.days!=='object')throw 0;D={v:1,id:o.id||D.id||newId(),name:o.name||'',t:o.t||null,ch:o.ch||{},days:o.days};save();toast('Suivi restauré');view='day';render()}).catch(()=>toast("Ce fichier n'est pas une sauvegarde du suivi"))};
+ const f=$('impF');if(f)f.onchange=()=>{const file=f.files[0];if(!file)return;file.text().then(tx=>{const o=JSON.parse(tx);if(!o||typeof o.days!=='object')throw 0;const keep=D.id;D=normalize(o);if(!o.id)D.id=keep;save();toast('Suivi restauré');view='day';render()}).catch(()=>toast("Ce fichier n'est pas une sauvegarde du suivi"))};
  on('wipe',()=>$('wipeQ').classList.remove('hide'));
- on('wipeY',()=>{D={v:1,id:newId(),name:'',t:null,ch:{},days:{}};save();toast('Suivi effacé');view='day';render()});
+ on('wipeY',()=>{D=blank();save();toast('Suivi effacé');view='day';render()});
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;if(view==='day')cur=today();render();window.scrollTo({top:0})});
 window.addEventListener('hashchange',()=>{readHash();render()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='day'&&cur<today()&&render.last!==today()){cur=today();render()}render.last=today()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&render.last!==today()){if(view==='day')cur=today();render()}render.last=today()});
 load();readHash();render.last=today();render();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
