@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tableau de bord coach · Suivi portions THG</title>
+<meta name="theme-color" content="#143229">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#143229;--g2:#0d211b;--gold:#bf9d62;--gold2:#cbb081;--cream:#fbf9f5;--mut:#5b665f;--line:#e6e0d4;--red:#b4533a;--amber:#c98a3a;--ok:#2f6f5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--g);font-family:Jost,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+header{background:var(--g);color:var(--cream);padding:18px 24px}
+.brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{margin:8px 0 0;font-weight:500;font-size:24px}
+main{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.btn{padding:10px 16px;border-radius:12px;border:1px solid var(--g);background:var(--g);color:var(--cream);font-size:15px}
+.btn.gh{background:none;color:var(--g)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.drop{border:2px dashed var(--gold2);border-radius:16px;padding:18px;text-align:center;color:var(--mut);margin-bottom:18px;background:#fff}
+.drop.on{background:#f3efe6;border-color:var(--g)}
+.note{font-size:13px;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:18px;font-weight:600}
+.card h3{margin:0 0 8px;font-size:15px;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+tr.cl{cursor:pointer}tr.cl:hover td{background:#faf7f1}
+.pill{display:inline-block;min-width:48px;text-align:center;padding:3px 8px;border-radius:999px;font-weight:600;font-size:13px}
+.p3{background:#cbb081;color:var(--g2)}.p2{background:#ece3d2;color:var(--g2)}.p1{background:#f4ddd6;color:var(--red)}.p0{background:#f1f1ee;color:#9a9f9b;font-weight:400}
+.flag{color:var(--red);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 4px}
+.kpi{background:var(--cream);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:22px;font-weight:600}.kpi span{font-size:12px;color:var(--mut)}
+svg text{font-family:Jost,sans-serif}
+.empty{text-align:center;padding:40px 10px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--g2);color:var(--cream);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.hide{display:none!important}
+.back{background:none;border:0;color:var(--mut);padding:0;margin-bottom:10px;text-decoration:underline}
+</style>
+</head>
+<body>
+<header><div class="brand"><b>TheHomeGym1410</b><span>Suivi portions · espace coach</span></div><h1>Tableau de bord</h1></header>
+<main>
+ <div class="bar">
+  <button type="button" class="btn" id="imp">Importer des suivis</button>
+  <button type="button" class="btn gh" id="bk">Sauvegarder le tableau</button>
+  <button type="button" class="btn gh" id="rs">Restaurer une sauvegarde</button>
+  <input type="file" id="impF" accept="application/json,.json" multiple class="hide">
+  <input type="file" id="rsF" accept="application/json,.json" class="hide">
+ </div>
+ <div class="drop" id="drop">Glisse ici les fichiers « suivi-….json » reçus des clients (plusieurs à la fois possible).<br><span class="note">Un nouvel envoi du même client remplace l'ancien : il contient tout son historique.</span></div>
+ <div id="view"></div>
+ <p class="note" style="margin-top:24px">Les données importées restent dans ce navigateur, sur cet ordinateur, et ne sont envoyées nulle part. Elles contiennent des données personnelles (poids) : utilise un ordinateur à toi et fais régulièrement « Sauvegarder le tableau ».</p>
+</main>
+<div class="toast" id="toast"></div>
+<script src="core.js"></script>
+<script>
+const {FAM,today,addDays,monday,weekSummary}=THG;
+const KEY='thgCoach';const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=v=>v==null?'–':Math.round(v*100)+' %';
+const f1=v=>v==null?'–':v.toFixed(1).replace('.',',');
+const fmtD=s=>new Date(s.length>10?s:s+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'short'});
+const pill=v=>`<span class="pill ${v==null?'p0':v>=.8?'p3':v>=.6?'p2':'p1'}">${pct(v)}</span>`;
+let C={clients:{}};let sel=null;
+function load(){try{C=JSON.parse(localStorage.getItem(KEY))||{clients:{}}}catch(e){C={clients:{}}}if(!C.clients)C.clients={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){toast("Stockage plein ou bloqué : sauvegarde le tableau")}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),3000)}
+
+function valid(o){return o&&typeof o==='object'&&o.days&&typeof o.days==='object'&&!Array.isArray(o.days)}
+async function importFiles(files){let ok=0,bad=0,skip=0;
+ for(const f of files){try{const o=JSON.parse(await f.text());if(!valid(o))throw 0;
+  const id=o.id||('nom:'+(o.name||f.name));const prev=C.clients[id];
+  if(prev&&prev.exportedAt&&o.exportedAt&&o.exportedAt<prev.exportedAt){skip++;continue}
+  C.clients[id]={id,name:o.name||'Sans prénom',t:o.t||null,ch:o.ch||{},days:o.days,exportedAt:o.exportedAt||new Date().toISOString(),importedAt:new Date().toISOString()};ok++}
+  catch(e){bad++}}
+ save();render();toast(`${ok} suivi${ok>1?'s':''} importé${ok>1?'s':''}${skip?` · ${skip} plus ancien${skip>1?'s':''} ignoré${skip>1?'s':''}`:''}${bad?` · ${bad} fichier${bad>1?'s':''} illisible${bad>1?'s':''}`:''}`)}
+
+function stats(c){const td=today(),m0=monday(td),m1=addDays(m0,-7);
+ const cur=weekSummary(c,m0),last=weekSummary(c,m1);
+ const weeks=[...Array(8)].map((_,i)=>weekSummary(c,addDays(m0,-7*(7-i))));
+ // famille la plus faible sur les 2 dernières semaines (semaine en cours + précédente)
+ let weak=null;for(const[k,,lab]of FAM){const v=[cur.fam[k],last.fam[k]].filter(x=>x!=null);if(!v.length)continue;const a=v.reduce((x,y)=>x+y,0)/v.length;if(a<.8&&(!weak||a<weak.a))weak={k,lab,a}}
+ const wk=weeks.filter(w=>w.weight!=null);const wLast=wk.length?wk[wk.length-1].weight:null;const wFirst=wk.length>1?wk[0].weight:null;
+ const age=Math.floor((Date.now()-new Date(c.exportedAt).getTime())/864e5);
+ return {cur,last,weeks,weak,wLast,wDelta:wFirst!=null?wLast-wFirst:null,age}}
+
+function spark(weeks){const W=110,H=28;const pts=weeks.map((w,i)=>w.avg==null?null:[4+i*(W-8)/(weeks.length-1),H-4-w.avg*(H-8)]);
+ let d='',pen=false;pts.forEach(p=>{if(!p){pen=false;return}d+=(pen?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1);pen=true});
+ const y80=H-4-.8*(H-8);
+ return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${y80}" y2="${y80}" stroke="#cbb081" stroke-dasharray="2 3"/><path d="${d}" fill="none" stroke="#143229" stroke-width="2"/>${pts.map(p=>p?`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.2" fill="#143229"/>`:'').join('')}</svg>`}
+
+function vList(){const cs=Object.values(C.clients).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+ if(!cs.length)return `<div class="card empty"><h2 style="color:var(--g)">Aucun suivi importé</h2><p>Les clients envoient leur suivi depuis l'onglet « Ma semaine » de leur app (bouton « Envoyer mon suivi »).<br>Glisse les fichiers reçus ci-dessus ou clique sur « Importer des suivis ».</p></div>`;
+ const rows=cs.map(c=>{const s=stats(c);return `<tr class="cl" data-id="${esc(c.id)}"><td><b>${esc(c.name)}</b></td>
+  <td>${esc(fmtD(c.exportedAt))}${s.age>8?` <span class="flag">· il y a ${s.age} j</span>`:''}</td>
+  <td>${pill(s.last.avg)} <span class="note">${s.last.logged}/7 j</span></td>
+  <td>${pill(s.cur.avg)} <span class="note">${s.cur.logged} j</span></td>
+  <td>${spark(s.weeks)}</td>
+  <td>${s.weak?`${esc(s.weak.lab)} <span class="note">${pct(s.weak.a)}</span>`:'<span class="note">–</span>'}</td>
+  <td>${s.last.defi?`${s.last.defiN}/7`:'<span class="note">–</span>'}</td>
+  <td>${f1(s.last.energy)}</td>
+  <td>${s.wLast!=null?`${f1(s.wLast)} kg${s.wDelta!=null?` <span class="note">${s.wDelta>0?'+':s.wDelta<0?'−':''}${f1(Math.abs(s.wDelta))}</span>`:''}`:'<span class="note">–</span>'}</td></tr>`}).join('');
+ return `<div class="card"><h2>Clients (${cs.length})</h2><p class="note" style="margin:0 0 10px">Régularité : 80 % et plus = dans le plan, 60 à 80 % = proche, moins de 60 % = à retravailler. Clique sur un client pour le détail.</p>
+ <div class="scroll"><table><thead><tr><th>Client</th><th>Reçu le</th><th>Semaine dernière</th><th>Cette semaine</th><th>8 semaines</th><th>À travailler</th><th>Défi</th><th>Énergie</th><th>Poids (8 sem.)</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
+
+function bars(weeks){const W=520,H=170,pl=34,pb=26,bw=(W-pl-10)/weeks.length;const y=v=>10+(1-v)*(H-pb-10);
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${[0,.5,.8,1].map(v=>`<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v===.8?'#cbb081':'#eee'}" ${v===.8?'stroke-dasharray="4 4"':''}/><text x="${pl-6}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="#5b665f">${v*100}%</text>`).join('')}
+ ${weeks.map((w,i)=>{const x=pl+i*bw+bw*.18,bwi=bw*.64;return (w.avg==null?'':`<rect x="${x}" y="${y(w.avg)}" width="${bwi}" height="${y(0)-y(w.avg)}" rx="4" fill="${w.avg>=.8?'#143229':w.avg>=.6?'#bf9d62':'#d9a08f'}"/><text x="${x+bwi/2}" y="${y(w.avg)-4}" font-size="10" text-anchor="middle" fill="#143229">${Math.round(w.avg*100)}</text>`)+`<text x="${x+bwi/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="#5b665f">${esc(fmtD(w.mon))}</text>`}).join('')}</svg>`}
+
+function line(weeks,key,unit,fixed){const pts=weeks.map((w,i)=>[i,w[key]]).filter(p=>p[1]!=null);
+ if(!pts.length)return `<p class="note">Pas encore de données.</p>`;
+ const W=520,H=150,pl=40,pb=24;const vs=pts.map(p=>p[1]);let mn=fixed?fixed[0]:Math.min(...vs),mx=fixed?fixed[1]:Math.max(...vs);if(mx-mn<1){mn-=.5;mx+=.5}
+ const X=i=>pl+i*(W-pl-14)/(weeks.length-1),Y=v=>22+(mx-v)/(mx-mn)*(H-pb-22);
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><text x="${pl-6}" y="${Y(mx)+4}" font-size="10" text-anchor="end" fill="#5b665f">${f1(mx)}</text><text x="${pl-6}" y="${Y(mn)+4}" font-size="10" text-anchor="end" fill="#5b665f">${f1(mn)}</text><line x1="${pl}" x2="${W}" y1="${Y(mn)}" y2="${Y(mn)}" stroke="#eee"/>
+ <path d="${pts.map((p,j)=>(j?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="#143229" stroke-width="2.5"/>${pts.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.5" fill="#bf9d62"/><text x="${X(p[0]).toFixed(1)}" y="${(Y(p[1])-8).toFixed(1)}" font-size="10" text-anchor="middle" fill="#143229">${f1(p[1])}</text>`).join('')}
+ ${weeks.map((w,i)=>`<text x="${X(i).toFixed(1)}" y="${H-6}" font-size="10" text-anchor="middle" fill="#5b665f">${esc(fmtD(w.mon))}</text>`).join('')}</svg>${unit?`<p class="note" style="margin:4px 0 0">${unit}</p>`:''}`}
+
+function vDetail(c){const s=stats(c);const td=today();const m0=monday(td);
+ const w12=[...Array(12)].map((_,i)=>weekSummary(c,addDays(m0,-7*(11-i))));
+ const fam4={};for(const[k]of FAM){const v=w12.slice(-4).map(w=>w.fam[k]).filter(x=>x!=null);fam4[k]=v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+ const t=c.t||{};
+ const last14=[...Array(14)].map((_,i)=>addDays(td,-i));
+ const tOf=d=>(c.days[d]&&c.days[d].t)||c.t||{};
+ return `<button type="button" class="back" id="back">‹ Tous les clients</button>
+ <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h2>${esc(c.name)}</h2><span class="note">Dernier envoi : ${esc(fmtD(c.exportedAt))}${s.age>8?` <span class="flag">(il y a ${s.age} jours)</span>`:''}</span></div>
+ <p class="note" style="margin:2px 0 0">Portions actuelles : ${t.p??'–'} paumes · ${t.v??'–'} poings · ${t.c??'–'} mains en coupe · ${t.f??'–'} pouces</p>
+ <div class="kpis"><div class="kpi"><b>${pct(s.last.avg)}</b><span>régularité semaine dernière</span></div><div class="kpi"><b>${pct(s.cur.avg)}</b><span>cette semaine (${s.cur.logged} j notés)</span></div><div class="kpi"><b>${s.last.defi?s.last.defiN+'/7':'–'}</b><span>défi semaine dernière</span></div><div class="kpi"><b>${f1(s.last.energy)}</b><span>énergie moyenne / 5</span></div><div class="kpi"><b>${s.wLast!=null?f1(s.wLast)+' kg':'–'}</b><span>${s.wDelta!=null?`${s.wDelta>0?'+':s.wDelta<0?'−':''}${f1(Math.abs(s.wDelta))} kg sur 8 semaines`:'poids (moyenne semaine)'}</span></div></div></div>
+ <div class="grid">
+  <div class="card"><h3>Régularité par semaine</h3>${bars(w12)}</div>
+  <div class="card"><h3>Par famille, 4 dernières semaines</h3><table><tbody>${FAM.map(([k,,lab])=>`<tr><td>${lab}</td><td style="width:55%"><div style="background:#f1efe9;border-radius:6px;height:12px"><div style="width:${Math.round((fam4[k]||0)*100)}%;height:12px;border-radius:6px;background:${fam4[k]==null?'transparent':fam4[k]>=.8?'#143229':fam4[k]>=.6?'#bf9d62':'#d9a08f'}"></div></div></td><td>${pct(fam4[k])}</td></tr>`).join('')}</tbody></table><p class="note">Légumes : seul le « pas assez » baisse le score.</p></div>
+  <div class="card"><h3>Énergie (moyenne par semaine, sur 5)</h3>${line(w12,'energy','',[1,5])}</div>
+  <div class="card"><h3>Poids (moyenne par semaine, kg)</h3>${line(w12,'weight','Regarder la tendance sur plusieurs semaines, pas un chiffre isolé.')}</div>
+ </div>
+ <div class="card"><h3>Défis</h3><div class="scroll"><table><thead><tr><th>Semaine</th><th>Défi</th><th>Tenu</th><th>Régularité</th></tr></thead><tbody>${w12.slice().reverse().filter(w=>w.defi||w.logged).map(w=>`<tr><td>${esc(fmtD(w.mon))}</td><td style="white-space:normal">${esc(w.defi||'–')}</td><td>${w.defi?w.defiN+'/7':'–'}</td><td>${pill(w.avg)}</td></tr>`).join('')||'<tr><td colspan="4" class="note">Pas encore de données.</td></tr>'}</tbody></table></div></div>
+ <div class="card"><h3>14 derniers jours</h3><div class="scroll"><table><thead><tr><th>Jour</th>${FAM.map(([,,l])=>`<th>${l}</th>`).join('')}<th>Score</th><th>Défi</th><th>Énergie</th><th>Poids</th></tr></thead><tbody>${last14.map(d=>{const r=c.days[d]||{},tt=tOf(d);return `<tr><td>${esc(new Date(d+'T12:00:00').toLocaleDateString('fr-BE',{weekday:'short',day:'numeric',month:'short'}))}</td>${FAM.map(([k])=>`<td>${THG.hasPortions(r)?`${r[k]||0}<span class="note">/${tt[k]??'–'}</span>`:'<span class="note">–</span>'}</td>`).join('')}<td>${pill(THG.dayScore(r,tt))}</td><td>${r.d?'✓':''}</td><td>${r.e||''}</td><td>${r.w?f1(r.w):''}</td></tr>`}).join('')}</tbody></table></div></div>
+ <button type="button" class="btn gh sm" id="del">Retirer ce client du tableau</button> <span id="delQ" class="hide"><button type="button" class="btn sm" id="delY" style="background:var(--red);border-color:var(--red)">Oui, retirer ${esc(c.name)}</button></span>`}
+
+function render(){const v=$('view');const c=sel&&C.clients[sel];v.innerHTML=c?vDetail(c):vList();
+ v.querySelectorAll('tr.cl').forEach(r=>r.onclick=()=>{sel=r.dataset.id;render();scrollTo({top:0})});
+ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ on('back',()=>{sel=null;render()});on('del',()=>$('delQ').classList.remove('hide'));
+ on('delY',()=>{delete C.clients[sel];sel=null;save();render();toast('Client retiré')})}
+
+$('imp').onclick=()=>$('impF').click();$('impF').onchange=e=>{importFiles([...e.target.files]);e.target.value=''};
+const dz=$('drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>importFiles([...e.dataTransfer.files]));
+$('bk').onclick=()=>{const b=new Blob([JSON.stringify({app:'thg-coach',v:1,savedAt:new Date().toISOString(),...C})],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=`tableau-suivi-THG-${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+$('rs').onclick=()=>$('rsF').click();
+$('rsF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o||o.app!=='thg-coach'||!o.clients)throw 0;C={clients:o.clients};save();sel=null;render();toast('Tableau restauré')}).catch(()=>toast("Ce fichier n'est pas une sauvegarde du tableau"))};
+load();render();
+</script>
+</body>
+</html>

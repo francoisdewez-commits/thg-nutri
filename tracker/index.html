@@ -114,23 +114,21 @@ p{line-height:1.5}
  <button type="button" data-v="set">Réglages</button>
 </nav>
 <div class="toast" id="toast"></div>
+<script src="core.js"></script>
 <script>
 const ART={"palm": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#143229\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#cbb081\" stroke-opacity=\".3\" stroke-width=\"1\"/><g transform=\"translate(21 21) scale(0.2266)\" fill=\"#cbb081\"><path d=\"M188,90a25.8,25.8,0,0,0-14,4.11V60a26,26,0,0,0-40.59-21.51A26,26,0,0,0,82,44V54.11A26,26,0,0,0,42,76v76a86,86,0,0,0,172,0V116A26,26,0,0,0,188,90Zm14,62a74,74,0,0,1-148,0V76a14,14,0,0,1,28,0v44a6,6,0,0,0,12,0V44a14,14,0,0,1,28,0v68a6,6,0,0,0,12,0V60a14,14,0,0,1,28,0v70.39A46.07,46.07,0,0,0,122,176a6,6,0,0,0,12,0,34,34,0,0,1,34-34,6,6,0,0,0,6-6V116a14,14,0,0,1,28,0Z\"/></g></svg>", "fist": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#143229\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#cbb081\" stroke-opacity=\".3\" stroke-width=\"1\"/><g transform=\"translate(21 21) scale(0.2266)\" fill=\"#cbb081\"><path d=\"M200,82H182V64a30,30,0,0,0-54-18A30,30,0,0,0,74,64v0A30,30,0,0,0,26,88v40a102,102,0,0,0,204,0V112A30,30,0,0,0,200,82ZM152,46a18,18,0,0,1,18,18V82H136a14.71,14.71,0,0,0-2,.16V64A18,18,0,0,1,152,46ZM86,64a18,18,0,0,1,36,0v40a18,18,0,0,1-36,0ZM38,88a18,18,0,0,1,36,0v16a18,18,0,0,1-36,0Zm180,40a90,90,0,0,1-180,0h0a30,30,0,0,0,42-6,30,30,0,0,0,45.12,3.3A30.18,30.18,0,0,0,140,139.51,45.92,45.92,0,0,0,122,176a6,6,0,0,0,12,0,34,34,0,0,1,34-34,6,6,0,0,0,0-12H152a18,18,0,0,1-18-18V96a2,2,0,0,1,2-2h64a18,18,0,0,1,18,18Z\"/></g></svg>", "cup": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#143229\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#cbb081\" stroke-opacity=\".3\" stroke-width=\"1\"/><g transform=\"translate(21 21) scale(0.2266)\" fill=\"#cbb081\"><path d=\"M229.12,142.65a22.43,22.43,0,0,0-19.55-3.88l-45.24,10.4A26,26,0,0,0,140,114H89.94a29.78,29.78,0,0,0-21.21,8.79L45.52,146H16A14,14,0,0,0,2,160v40a14,14,0,0,0,14,14H120a6,6,0,0,0,1.46-.18l64-16a7.16,7.16,0,0,0,.89-.3L225.17,181l.33-.15a22.6,22.6,0,0,0,3.62-38.18ZM14,200V160a2,2,0,0,1,2-2H42v44H16A2,2,0,0,1,14,200Zm206.28-30-38.2,16.27L119.26,202H54V154.49l23.21-23.22A17.88,17.88,0,0,1,89.94,126H140a14,14,0,0,1,0,28H112a6,6,0,0,0,0,12h32a6,6,0,0,0,1.34-.15l67-15.41.24-.06A10.6,10.6,0,0,1,220.28,170Z\"/><circle cx=\"112\" cy=\"88\" r=\"22\" fill=\"none\" stroke=\"#cbb081\" stroke-width=\"12\"/><circle cx=\"156\" cy=\"66\" r=\"24\" fill=\"none\" stroke=\"#cbb081\" stroke-width=\"12\"/><circle cx=\"198\" cy=\"92\" r=\"21\" fill=\"none\" stroke=\"#cbb081\" stroke-width=\"12\"/></g></svg>", "thumb": "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#143229\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"none\" stroke=\"#cbb081\" stroke-opacity=\".3\" stroke-width=\"1\"/><g transform=\"translate(21 21) scale(0.2266)\" fill=\"#cbb081\"><path d=\"M232.49,81.44A22,22,0,0,0,216,74H158V56a38,38,0,0,0-38-38,6,6,0,0,0-5.37,3.32L76.29,98H32a14,14,0,0,0-14,14v88a14,14,0,0,0,14,14H204a22,22,0,0,0,21.83-19.27l12-96A22,22,0,0,0,232.49,81.44ZM30,200V112a2,2,0,0,1,2-2H74v92H32A2,2,0,0,1,30,200ZM225.92,97.24l-12,96A10,10,0,0,1,204,202H86V105.42l37.58-75.17A26,26,0,0,1,146,56V80a6,6,0,0,0,6,6h64a10,10,0,0,1,9.92,11.24Z\"/></g></svg>"};
-const FAM=[['p','palm','Paumes','protéines'],['v','fist','Poings','légumes'],['c','cup','Mains en coupe','glucides'],['f','thumb','Pouces','lipides']];
+const {FAM,iso,today,addDays,monday}=THG;
 const KEY='thgTrack';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
-const today=()=>iso(new Date());
-const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
-const monday=s=>{const d=new Date(s+'T12:00:00');const w=(d.getDay()+6)%7;return addDays(s,-w)};
 const DOW=['L','M','M','J','V','S','D'];
 const fmtDay=s=>new Date(s+'T12:00:00').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});
 const fmtShort=s=>new Date(s+'T12:00:00').toLocaleDateString('fr-BE',{day:'numeric',month:'short'});
 
 let D;
 function load(){try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null}
- if(!D||typeof D!=='object')D={v:1,name:'',t:null,days:{}};if(!D.days)D.days={}}
+ if(!D||typeof D!=='object')D={v:1,name:'',t:null,days:{}};if(!D.days)D.days={};if(!D.id){D.id=newId();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}}
+function newId(){try{return crypto.randomUUID()}catch(e){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast("Impossible d'enregistrer sur cet appareil")}}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),2600)}
 
@@ -143,15 +141,13 @@ function readHash(){const h=location.hash.slice(1);if(!h)return;const q=new URLS
 
 function tOf(day){const r=D.days[day];return (r&&r.t)||D.t}
 function rec(day){if(!D.days[day])D.days[day]={p:0,v:0,c:0,f:0};return D.days[day]}
-function logged(day){const r=D.days[day];return !!r&&((r.p||0)+(r.v||0)+(r.c||0)+(r.f||0))>0}
+function logged(day){return THG.hasPortions(D.days[day])}
 function empty(r){return !logged0(r)&&!r.d&&!r.e&&!r.w}
-function logged0(r){return ((r.p||0)+(r.v||0)+(r.c||0)+(r.f||0))>0}
+const logged0=THG.hasPortions;
 function chOf(day){return (D.ch||{})[monday(day)]||''}
 // Score d'une famille : 100 % pile sur la cible. Légumes : en faire plus ne pénalise pas.
-// Tolérance : un écart d'une portion garde 75 %, au-delà ça baisse proportionnellement.
-function famScore(k,n,t){if(!t)return n?0.75:1;const d=k==='v'?Math.max(0,t-n):Math.abs(n-t);if(!d)return 1;if(d===1)return Math.min(.75,Math.max(0,1-d/t)+.25);return Math.max(0,1-d/t)}
-function dayScore(day){const r=D.days[day],t=tOf(day);if(!r||!t||!logged(day))return null;
- let s=0,w=0;for(const[k]of FAM){if(!t[k]&&!r[k])continue;s+=famScore(k,r[k],t[k]||0)*(t[k]||1);w+=(t[k]||1)}return w?s/w:null}
+const famScore=THG.famScore;
+function dayScore(day){return THG.dayScore(D.days[day],tOf(day))}
 
 let view='day',cur=today();
 function ring(p,size){const R=40,L=2*Math.PI*R,v=p==null?0:p;return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(251,249,245,.15)" stroke-width="12"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="#cbb081" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(v*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-family="Jost,sans-serif" font-size="22" font-weight="600" fill="#fbf9f5">${p==null?'–':Math.round(v*100)+'%'}</text></svg>`}
@@ -210,9 +206,17 @@ function vWeek(){if(!D.t)return vWelcome();
  ${chW?`<div class="msg"><b style="color:var(--gold2)">Défi :</b> ${esc(chW)} · <b>${chN}/7</b></div>`:''}
  ${enAvg!=null?`<div class="msg" style="border:0;padding-top:0;margin-top:6px">Énergie moyenne : <b>${enAvg.toFixed(1).replace('.',',')} / 5</b></div>`:''}
  <div class="msg">${esc(msg)}</div></div>
- <p class="hint">Fais une capture d'écran de ce cadre pour la partager dans le groupe ou avec ta coach. Ton poids n'y apparaît pas : il reste en dessous, pour toi.</p>${weightCard()}</main>`;
+ <p class="hint">Fais une capture d'écran de ce cadre pour la partager dans le groupe ou avec ta coach. Ton poids n'y apparaît pas : il reste en dessous, pour toi.</p>${sendCard()}${weightCard()}</main>`;
  return h}
 
+function sendCard(){return `<div class="card"><h3>Envoyer à ma coach</h3><p class="note" style="margin:0 0 10px">Envoie ton suivi complet (portions, défi, énergie, poids) à ta coach, par WhatsApp ou par e-mail. Elle l'importe dans son tableau de bord pour suivre tes progrès.</p><button type="button" class="btn" id="send">Envoyer mon suivi</button></div>`}
+function exportFile(){const nm=(D.name||'client').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/\s+/g,'-')||'client';
+ const body=JSON.stringify({app:'thg-suivi-portions',v:1,exportedAt:new Date().toISOString(),id:D.id,name:D.name||'',t:D.t,ch:D.ch||{},days:D.days});
+ return new File([body],`suivi-${nm}-${today()}.json`,{type:'application/json'})}
+function download(file){const u=URL.createObjectURL(file);const x=document.createElement('a');x.href=u;x.download=file.name;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+async function sendToCoach(){const file=exportFile();
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Mon suivi portions THG'});return}catch(e){if(e&&e.name==='AbortError')return}}
+ download(file);toast('Fichier enregistré : envoie-le à ta coach par WhatsApp ou e-mail')}
 function weightCard(){const pts=Object.keys(D.days).filter(d=>D.days[d].w).sort().map(d=>[d,+D.days[d].w]);
  if(!pts.length)return `<div class="card"><h3>Mon poids</h3><p class="note" style="margin:0">Note ton poids une fois par semaine dans l'onglet Aujourd'hui, ta courbe apparaîtra ici.</p></div>`;
  // moyenne par semaine, 12 dernières semaines
@@ -252,11 +256,12 @@ function render(){const a=$('app');a.innerHTML=view==='day'?vDay():view==='week'
  on('chEdit',()=>{D.ch=D.ch||{};delete D.ch[monday(cur)];save();render()});
  on('saveT',()=>{const t={};for(const[k]of FAM){const v=Math.round(+$('t_'+k).value);t[k]=Number.isFinite(v)?Math.min(20,Math.max(0,v)):0}
   D.t=t;D.name=$('nm').value.trim().slice(0,40);const td=D.days[today()];if(td)td.t={...t};save();toast('Portions enregistrées');view='day';cur=today();render()});
- on('exp',()=>{const b=new Blob([JSON.stringify({app:'thg-suivi-portions',...D},null,1)],{type:'application/json'});const u=URL.createObjectURL(b);const x=document.createElement('a');x.href=u;x.download=`suivi-portions-${today()}.json`;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)});
+on('send',sendToCoach);
+ on('exp',()=>download(exportFile()));
  on('imp',()=>$('impF').click());
- const f=$('impF');if(f)f.onchange=()=>{const file=f.files[0];if(!file)return;file.text().then(tx=>{const o=JSON.parse(tx);if(!o||typeof o.days!=='object')throw 0;D={v:1,name:o.name||'',t:o.t||null,ch:o.ch||{},days:o.days};save();toast('Suivi restauré');view='day';render()}).catch(()=>toast("Ce fichier n'est pas une sauvegarde du suivi"))};
+ const f=$('impF');if(f)f.onchange=()=>{const file=f.files[0];if(!file)return;file.text().then(tx=>{const o=JSON.parse(tx);if(!o||typeof o.days!=='object')throw 0;D={v:1,id:o.id||D.id||newId(),name:o.name||'',t:o.t||null,ch:o.ch||{},days:o.days};save();toast('Suivi restauré');view='day';render()}).catch(()=>toast("Ce fichier n'est pas une sauvegarde du suivi"))};
  on('wipe',()=>$('wipeQ').classList.remove('hide'));
- on('wipeY',()=>{D={v:1,name:'',t:null,ch:{},days:{}};save();toast('Suivi effacé');view='day';render()});
+ on('wipeY',()=>{D={v:1,id:newId(),name:'',t:null,ch:{},days:{}};save();toast('Suivi effacé');view='day';render()});
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;if(view==='day')cur=today();render();window.scrollTo({top:0})});
 window.addEventListener('hashchange',()=>{readHash();render()});
