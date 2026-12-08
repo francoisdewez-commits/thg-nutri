@@ -147,7 +147,15 @@ function vGroup(){const ps=people(),cs=cols(),td=T.today(),e=T.edition(G);
  <p class="note" style="margin:2px 0 10px">Jours où le défi a été tenu : 5 à 7 vert, 3 à 4 or, 0 à 2 rouge. Gris = vacances. « · » = semaine passée sans bilan reçu. Survole une semaine pour voir son défi. Clique sur un participant pour sa fiche.</p>
  <div class="scroll"><table><thead>${head}</thead><tbody>${rows}${foot}</tbody></table></div></div>
  <div id="sumBox"></div>
- ${e?`<div class="card"><h3>Fin d'édition</h3><p class="note" style="margin:0 0 8px">Une fois l'édition terminée et le bilan fait, supprime les données de ses participants de cet appareil : poids et tour de taille sont des données de santé. L'export CSV ne contient pas les mesures et peut servir d'archive.</p><button type="button" class="btn gh sm" id="purge">Supprimer les données de cette édition</button><span id="purgeQ" class="hide"> <button type="button" class="btn red sm" id="purgeY">Oui, supprimer ${ps.length} participant${ps.length>1?'s':''}</button></span></div>`:''}`}
+ ${e?habGroup(ps,e):''}
+ ${e?`<div class="card"><h3>Fin d'édition</h3><p class="note" style="margin:0 0 8px">Une fois l'édition terminée et le bilan fait, supprime les données de ses participants de cet appareil : poids, tour de taille et cycle sont des données de santé. L'export CSV ne contient pas les mesures et peut servir d'archive.</p><button type="button" class="btn gh sm" id="purge">Supprimer les données de cette édition</button><span id="purgeQ" class="hide"> <button type="button" class="btn red sm" id="purgeY">Oui, supprimer ${ps.length} participant${ps.length>1?'s':''}</button></span></div>`:''}`}
+
+// ---------- Habitudes du groupe : répartition D/E/M en S1, S6, S12 ----------
+function habGroup(ps,e){const P=['S1','S6','S12'];
+ const dist=(h,k)=>{const c={decouvre:0,entraine:0,maitrise:0};let n=0;ps.forEach(p=>{const x=(p.habitudes||[]).find(y=>y.id===h.id);const v=x&&T.levelOf(x[k]);if(v){c[v]++;n++}});return n?c:null};
+ const txt=c=>c?['decouvre','entraine','maitrise'].filter(v=>c[v]).map(v=>`<span class="lv ${v}" style="margin-right:3px">${c[v]}${T.LV2L[v]}</span>`).join(''):'<span class="note">–</span>';
+ return `<div class="card"><h3>Habitudes du groupe</h3><p class="note" style="margin:0 0 8px">Nombre de participants par niveau à chaque point (D je découvre · E je m'entraîne · M je maîtrise), d'après les feuilles reçues.</p>
+ <div class="scroll"><table><thead><tr><th>Habitude</th>${P.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${e.habitudes.map(h=>`<tr><td style="white-space:normal">${esc(h.libelle)}</td>${P.map(k=>`<td>${txt(dist(h,k))}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}
 
 // ---------- Résumé pour l'atelier ----------
 function summary(){const ps=people(),cs=cols(),td=T.today(),e=T.edition(G);
@@ -190,7 +198,7 @@ function vPerson(p){const cs=cols(),td=T.today(),s=pStats(p),e=T.edition(G),b=bl
  ${ci?`<div class="kpi"><b style="font-size:17px">${ci.p} · ${ci.v} · ${ci.c} · ${ci.f}</b><span>paumes · poings · mains · pouces par jour</span></div>`:''}</div></div>
  <div class="grid"><div class="card"><h3>Défi tenu, jours par semaine</h3>${bars(items)}</div><div class="card"><h3>Ressentis (1 à 5)</h3>${lines3(items)}</div></div>
  <div class="grid">
- ${e?`<div class="card"><h3>Habitudes · S1 → S6 → S12</h3><table><tbody>${e.habitudes.map(h=>{const x=(p.habitudes||[]).find(y=>y.id===h.id)||{};return `<tr><td style="white-space:normal">${esc(h.libelle)}</td>${['S1','S6','S12'].map(k=>`<td>${x[k]&&NV[x[k]]?`<span class="lv ${x[k]}">${NV[x[k]][2]}</span>`:'<span class="note">·</span>'}</td>`).join('')}</tr>`}).join('')}</tbody></table><p class="note">D je découvre · E je m'entraîne · M je maîtrise</p></div>`:''}
+ ${e?`<div class="card"><h3>Habitudes · S1 → S6 → S12</h3><table><thead><tr><th>Habitude</th><th>S1</th><th>S6</th><th>S12</th></tr></thead><tbody>${e.habitudes.map(h=>{const x=(p.habitudes||[]).find(y=>y.id===h.id)||{};return `<tr><td style="white-space:normal">${esc(h.libelle)}</td>${['S1','S6','S12'].map((k,i)=>{const v=T.levelOf(x[k]),pv=i?T.levelOf(x[['S1','S6','S12'][i-1]]):null,up=v&&pv&&T.RANK[v]>T.RANK[pv];return `<td>${v?`<span class="lv ${v}">${T.LV2L[v]}</span>${up?'<span style="color:var(--gold)"> ↑</span>':''}`:'<span class="note">·</span>'}</td>`}).join('')}</tr>`}).join('')}</tbody></table><p class="note">D je découvre · E je m'entraîne · M je maîtrise</p></div>`:''}
  <div class="card"><h3>Mots libres</h3>${mots.length?`<table><tbody>${mots.map(x=>`<tr><td>${x.semaine!=null?'S'+x.semaine:fmtD(x.lundi)}</td><td>${esc(x.ressenti||'')}</td><td style="white-space:normal">${esc(x.mot||'')}</td></tr>`).join('')}</tbody></table>`:"<p class=\"note\">Aucun pour l'instant.</p>"}</div>
  </div>
  <div class="grid">

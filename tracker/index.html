@@ -113,7 +113,7 @@ p{line-height:1.5}
 .ph h1{margin:8px 0 4px;font-size:25px;font-weight:400;line-height:1.2}
 .ph p{margin:0;font-size:14px;font-weight:300;color:rgba(251,249,245,.75)}
 .seg{display:flex;gap:6px;padding:12px 14px 4px;background:var(--deep)}
-.seg button{flex:1;padding:10px 0;border:1px solid rgba(191,157,98,.35);background:transparent;border-radius:12px;font-size:14px;color:rgba(251,249,245,.75)}
+.seg button{flex:1;min-width:0;padding:10px 2px;font-size:13px!important;border:1px solid rgba(191,157,98,.35);background:transparent;border-radius:12px;font-size:14px;color:rgba(251,249,245,.75)}
 .seg button.on{background:var(--gold);color:var(--deep);border-color:var(--gold);font-weight:500}
 .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
 .blk{margin-bottom:22px}
@@ -234,7 +234,7 @@ function vDay(){if(!D.t)return vWelcome();
  const t=tOf(cur)||{},r=D.days[cur]||{p:0,v:0,c:0,f:0},sc=dayScore(cur),isT=cur===today();
  const msg=sc==null?'Touche + à chaque portion mangée.':sc>=.9?'Excellente journée, tu es dans le plan.':sc>=.75?'Belle régularité, continue comme ça.':'Chaque portion notée compte. On vise la régularité, pas la perfection.';
  let h=head(`<div class="day"><button type="button" class="nav" id="prev" aria-label="Jour précédent">‹</button><h1>${isT?"Aujourd'hui":esc(cap(fmtDay(cur)))}<small>${isT?esc(fmtDay(cur)):''}</small></h1><button type="button" class="nav" id="next" aria-label="Jour suivant" ${isT?'disabled':''}>›</button></div>
- <div class="score">${ring(sc,84)}<div class="txt"><b>Ta journée</b>${esc(msg)}</div></div>`)+'<main>';
+ <div class="score">${ring(sc,84)}<div class="txt"><b>Ta journée</b>${esc(msg)}</div></div>`)+'<main>'+(isT?habBanner():'');
  for(const[k,ic,lab,sub]of FAM){const n=r[k]||0,tg=t[k]||0;let d='';
   for(let i=0;i<Math.max(n,tg);i++)d+=`<i class="dot ${i<Math.min(n,tg)?'on':(i>=tg?(k==='v'?'xv':'x'):'')}"></i>`;
   const extra=n>tg?(k==='v'?` · +${n-tg}, bravo`:` · ${n-tg} en plus`):'';
@@ -285,7 +285,7 @@ function vSetup(){const e=ED();return `<main style="padding-top:16px"><div class
 
 function vBilan(){const e=ED(),td=today();const opens=T.openMondays(td).filter(m=>!e||progWeek(m));
  if(!opens.length){let when='';if(e){const ws=T.edWeeks(e);const nx=ws.find(w=>addDays(w.lundi,6)>=td);when=nx?`Ton prochain bilan s'ouvrira le ${fmtDay(addDays(nx.lundi,6))}.`:'Le programme est terminé : bravo pour ces 12 semaines.'}else when=`Ton prochain bilan s'ouvrira dimanche ${fmtShort(addDays(monday(td),6))}.`;
-  return `<main style="padding-top:16px"><div class="card"><h3>Pas de bilan à faire pour l'instant</h3><p class="note" style="margin:0">${esc(when)} Un bilan s'ouvre le dimanche et reste modifiable jusqu'au dimanche suivant.</p></div>${sendCard()}</main>`}
+  return `<main style="padding-top:16px">${habBanner()}<div class="card"><h3>Pas de bilan à faire pour l'instant</h3><p class="note" style="margin:0">${esc(when)} Un bilan s'ouvre le dimanche et reste modifiable jusqu'au dimanche suivant.</p></div>${sendCard()}</main>`}
  if(!bWeek||!opens.includes(bWeek))bWeek=opens.find(m=>!D.bilans[m])||opens[0];
  const m=bWeek,pw=progWeek(m),b=readDraft(),defi=defiOf(m);
  const ticks=[...Array(7)].filter((_,i)=>D.days[addDays(m,i)]&&D.days[addDays(m,i)].d).length;
@@ -293,7 +293,7 @@ function vBilan(){const e=ED(),td=today();const opens=T.openMondays(td).filter(m
  const jt=b.joursTenus!=null?b.joursTenus:(tracked?ticks:null);
  const sc=(k,l)=>`<div class="sc"><span>${l}</span><div class="g5">${[1,2,3,4,5].map(i=>`<button type="button" class="ch ${b[k]===i?'on':''}" data-s="${k}" data-v="${i}" aria-label="${l} ${i}">${i}</button>`).join('')}</div></div>`;
  return `<div class="ph"><div class="kick">${pw?`Nutrition 102 · Semaine ${pw.n}`:'Bilan de la semaine'}</div><h1>Ton bilan de la semaine</h1><p>Semaine du ${esc(fmtShort(m))} au ${esc(fmtShort(addDays(m,6)))} · moins d'une minute.</p></div>
- <main style="padding-top:18px">${opens.length>1?`<div class="chips" style="margin-bottom:16px">${opens.map(x=>`<button type="button" class="chip ${x===m?'on':''}" data-bw="${x}">${progWeek(x)?'S'+progWeek(x).n:'Sem. du '+esc(fmtShort(x))}${D.bilans[x]?' ✓':''}</button>`).join('')}</div>`:''}
+ <main style="padding-top:18px">${habBanner()}${opens.length>1?`<div class="chips" style="margin-bottom:16px">${opens.map(x=>`<button type="button" class="chip ${x===m?'on':''}" data-bw="${x}">${progWeek(x)?'S'+progWeek(x).n:'Sem. du '+esc(fmtShort(x))}${D.bilans[x]?' ✓':''}</button>`).join('')}</div>`:''}
  ${pw&&pw.w.vacances?`<div class="banner">Semaine de vacances : ton bilan est facultatif, elle ne compte pas comme manquée.</div>`:''}
  <div class="blk"><div class="lab">Défi de la semaine</div>${defi?`<div style="font-size:16px;margin:4px 0 10px">${esc(defi)}</div>`:`<p class="note" style="margin:4px 0 8px">Écris le défi de cette semaine.</p><div class="row" style="margin:0 0 12px"><input class="w" id="b_defi" style="width:100%" maxlength="140" placeholder="Ex. un poing de légumes à chaque repas"><button type="button" class="btn" id="b_defiOk">OK</button></div>`}
  <div style="font-size:14px;margin-bottom:8px">Combien de jours l'as-tu tenu ?</div>
@@ -328,10 +328,6 @@ function vAvanc(){const e=ED(),td=today(),bl=bilanList(),ws=myWeeks();
  const blabs=shown.map(w=>`<span>${w.n?'S'+w.n:esc(fmtShort(w.lundi).replace(/\.$/,''))}</span>`).join('');
  const tr=k=>T.trend(bl.map(b=>b[k]));
  const feel=[['energie','Énergie'],['faim','Faim'],['sommeil','Sommeil']].map(([k,l])=>{const x=tr(k);return `<div class="rw"><div style="width:78px">${l}</div><div style="flex:1;color:#5d564c">${x.moy==null?'–':`<b style="color:var(--g);font-weight:600">${f1(x.moy)}</b> / 5`}</div><div style="font-size:13px;color:var(--gold3)">${x.dir==='hausse'?'↗ en hausse':x.dir==='baisse'?'↘ en baisse':x.dir==='stable'?'→ stable':''}</div></div>`}).join('');
- let habs='';if(e){const pts=T.POINTS,cp=[...pts].reverse().find(p=>{const w=T.edWeeks(e)[p-1];return w&&w.lundi<=td});
-  habs=`<div class="blk"><div class="lab" style="margin-bottom:6px">Mes habitudes · S1 → S6 → S12</div>${cp?`<p class="note" style="margin:0 0 8px">Point S${cp} : coche ton niveau pour chaque habitude. D je découvre · E je m'entraîne · M je maîtrise.</p>`:''}
-  ${e.habitudes.map(h=>{const lv=D.hab[h.id]||{};const path=pts.map(p=>lv[p]?`<span class="lv ${lv[p]}">${T.NIVEAUX.find(n=>n[0]===lv[p])[2]}</span>`:'<span class="note">·</span>').join(' <span class="note">→</span> ');
-   return `<div class="rw" style="flex-wrap:wrap"><div style="flex:1;min-width:150px;font-size:14px">${esc(h.libelle)}</div><div>${path}</div>${cp?`<div style="width:100%;display:flex;gap:6px;justify-content:flex-end;margin-top:6px">${T.NIVEAUX.map(n=>`<button type="button" class="lvb ${lv[cp]===n[0]?'on':''}" data-h="${h.id}" data-p="${cp}" data-l="${n[0]}" aria-label="${esc(h.libelle)} : ${n[1]}">${n[2]}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`}
  const mt=k=>T.measureTrendDates(D.mesures,k,k==='poids'?.3:.5);
  const mtx=(x,u)=>x==null?'pas assez de données':x.stable?'stable':`${x.delta>0?'+':'−'}${f1(Math.abs(x.delta))} ${u}`;
  const meas=hasMeasures()?`<div class="card"><div class="lab">Mesures (facultatif) · tendance sur 4 semaines</div><div style="display:flex;gap:24px;margin-top:8px"><div><div style="font-size:22px;font-weight:300">${mtx(mt('taille'),'cm')}</div><div class="note">tour de taille</div></div><div><div style="font-size:22px;font-weight:300">${mtx(mt('poids'),'kg')}</div><div class="note">poids</div></div></div><p class="note" style="margin:8px 0 0">Visible seulement par toi. Pas dans l'image partagée.</p></div>`:'';
@@ -339,10 +335,37 @@ function vAvanc(){const e=ED(),td=today(),bl=bilanList(),ws=myWeeks();
  <main style="padding-top:18px"><div class="blk"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="lab">Régularité · jours tenus sur 7</div><div style="font-size:30px;font-weight:300;color:var(--g)">${reg.taux==null?'–':Math.round(reg.taux*100)+'&nbsp;%'}</div></div>
  ${shown.length?`<div class="bars">${bars}</div><div class="blab">${blabs}</div>`:'<p class="note">Ton premier bilan remplira ce graphique.</p>'}
  <p class="note" style="margin:10px 0 0">Objectif visé : 5 jours sur 7 (environ 70 %).${e?' Les semaines de vacances ne comptent pas.':''}</p></div>
- <div class="blk"><div class="lab" style="margin-bottom:4px">Mon ressenti · 4 dernières semaines</div>${feel}</div>${habs}</main></div>
+ <div class="blk"><div class="lab" style="margin-bottom:4px">Mon ressenti · 4 dernières semaines</div>${feel}</div></main></div>
  <main style="padding-top:0">${meas}<div class="share"><div class="lab">À partager</div><p style="margin:6px 0 12px;font-size:15px;font-weight:300;line-height:1.5">Envoie cette image dans le groupe avant l'atelier. Tes mesures n'y sont pas.</p><button type="button" id="shareAv">Partager mon avancement</button></div>${sendCard()}</main>`}
 
 const CYC=Object.fromEntries(T.CYCLE);
+// ---------- Ma feuille de progression ----------
+function habBanner(){const e=ED();if(!e)return '';const cp=T.habOpen(e,today());if(!cp)return '';
+ if(e.habitudes.some(h=>(D.hab[h.id]||{})[cp]))return '';
+ return `<div class="banner" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span>C'est le moment de faire le point sur tes habitudes (semaine ${cp}).</span><button type="button" data-feuille style="white-space:nowrap">J'y vais</button></div>`}
+function vFeuille(){const e=ED(),td=today();if(!e)return '';
+ const ws=T.edWeeks(e),nNow=T.weekNumAny(e,td),cp=T.habOpen(e,td),pts=T.POINTS;
+ const cal=ws.map(w=>{const d=w.date||w.lundi,past=w.n<nNow,cur=w.n===nNow,done=!!D.bilans[w.lundi];
+  const bg=w.type==='atelier'?'#efe9dd':'transparent';
+  return `<div style="display:flex;gap:8px;align-items:center;padding:9px 8px;font-size:14px;border-bottom:1px solid #e4ddd2;background:${bg};${cur?'outline:2px solid var(--gold);outline-offset:-2px;border-radius:6px;':''}${past?'opacity:.55;':''}">
+   <div style="width:34px;font-weight:600;color:var(--g)">S${w.n}</div><div style="width:50px;color:#5d564c">${esc(new Date(d+'T12:00:00').toLocaleDateString('fr-BE',{day:'2-digit',month:'2-digit'}))}</div><div style="flex:1">${esc(w.contenu||w.theme)}</div><div style="width:18px;text-align:right;color:var(--g)">${past&&done?'✓':''}</div></div>`}).join('');
+ const cols=pts.map(p=>p===cp?'112px':'46px').join(' ');
+ const head=`<div style="display:grid;grid-template-columns:minmax(0,1fr) ${cols};gap:6px;align-items:end;font-size:11px;color:var(--soft);padding:6px 0;border-bottom:1px solid var(--g)"><div>Habitude</div>${pts.map(p=>`<div style="text-align:center;${p===cp?'color:var(--g);font-weight:600':''}">Sem. ${p}</div>`).join('')}</div>`;
+ const rows=e.habitudes.map(h=>{const lv=D.hab[h.id]||{};
+  const cells=pts.map((p,k)=>{const v=lv[p]||null,prev=k?lv[pts[k-1]]:null,up=v&&prev&&T.RANK[v]>T.RANK[prev];
+   if(p===cp)return `<div style="display:flex;gap:4px;justify-content:center">${T.NIVEAUX.map(n=>`<button type="button" class="lvb ${v===n[0]?'on':''}" style="width:32px;height:32px" data-h="${h.id}" data-p="${p}" data-l="${n[0]}" aria-label="${esc(h.libelle)}, semaine ${p} : ${n[1]}">${n[2]}</button>`).join('')}${up?'<span style="color:var(--gold);font-size:13px;align-self:center">↑</span>':''}</div>`;
+   const future=nNow<p;
+   return `<div style="text-align:center">${v?`<span class="lv ${v}">${T.LV2L[v]}</span>${up?'<span style="color:var(--gold);font-size:13px;margin-left:2px">↑</span>':''}`:`<span style="color:${future?'#d8d0c3':'#b9ae9e'}">${future?'□':'·'}</span>`}</div>`}).join('');
+  return `<div style="display:grid;grid-template-columns:minmax(0,1fr) ${cols};gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid #e4ddd2;font-size:14px"><div>${esc(h.libelle)}</div>${cells}</div>`}).join('');
+ return `<div id="feuShot"><div class="ph"><div class="kick">${esc(e.nom)}</div><h1>Ma feuille de progression</h1><p>${esc(D.name)}${D.initiale?' '+esc(D.initiale)+'.':''}</p></div>
+ <main style="padding-top:18px"><div class="blk"><div class="lab" style="margin-bottom:6px">Mon calendrier · ${esc(e.rdv||'au studio')}</div>${cal}
+ <p class="note" style="margin:8px 0 0">Fond crème : atelier au studio. Les autres semaines se vivent à la maison.</p></div>
+ <div class="blk"><div class="lab" style="margin-bottom:6px">Mes habitudes · je coche mon niveau 3 fois</div>
+ ${cp?`<p class="note" style="margin:0 0 6px">Colonne de la semaine ${cp} ouverte. Une habitude pas encore abordée peut rester vide.</p>`:`<p class="note" style="margin:0 0 6px">Prochain point : ${(()=>{const nx=pts.find(p=>p>nNow);return nx?'semaine '+nx:'programme terminé'})()}.</p>`}
+ ${head}${rows}
+ <p class="note" style="margin:10px 0 0"><b style="color:var(--g)">D</b> je découvre · <b style="color:var(--g)">E</b> je m'entraîne · <b style="color:var(--g)">M</b> je maîtrise (je le fais sans y penser)</p></div></main></div>
+ <main style="padding-top:0"><div class="share"><div class="lab">À partager</div><p style="margin:6px 0 12px;font-size:15px;font-weight:300;line-height:1.5">Une image de ta feuille, à poster dans le groupe.</p><button type="button" id="shareFeu">Partager ma feuille</button></div></main>`}
+
 function vMes(){const td=today(),ms=[...D.mesures].sort((a,b)=>a.date<b.date?1:-1);
  const mt=k=>T.measureTrendDates(D.mesures,k,k==='poids'?.3:.5),mtx=(x,u)=>x==null?'pas assez de mesures':x.stable?'stable':`${x.delta>0?'+':'−'}${f1(Math.abs(x.delta))} ${u}`;
  return `<div class="ph"><div class="kick">Facultatif</div><h1>Mes mesures</h1><p>Pour voir une tendance, pas un objectif. Plusieurs mesures par semaine, c'est encore mieux.</p></div>
@@ -369,7 +392,7 @@ function exportFile(withMeasures){const e=ED(),bl=bilanList();
   bilans:bl.map(b=>({semaine:b.semaine,lundi:b.lundi,joursTenus:b.joursTenus??null,energie:b.energie??null,faim:b.faim??null,sommeil:b.sommeil??null,ressenti:b.ressenti||null,mot:b.mot||'',poids:null,taille:null,updatedAt:b.updatedAt||null})),
   mesuresIncluses:!!withMeasures,
   mesures:withMeasures?[...D.mesures].sort((a,b)=>a.date<b.date?-1:1).map(x=>({date:x.date,poids:x.poids??null,taille:x.taille??null,cycle:x.cycle||null})):[],
-  habitudes:e?e.habitudes.map(h=>({id:h.id,S1:(D.hab[h.id]||{})[1]||null,S6:(D.hab[h.id]||{})[6]||null,S12:(D.hab[h.id]||{})[12]||null})):[],
+  habitudes:e?e.habitudes.map(h=>{const l=D.hab[h.id]||{},L=v=>v?T.LV2L[v]||null:null;return {id:h.id,S1:L(l[1]),S6:L(l[6]),S12:L(l[12])}}):[],
   portions:{cibles:D.t||null,semaines:mons.map(m=>T.portionsWeek(D,m))}};
  const nm=slug(D.name)||'participant';
  const fn=D.edition?`${D.edition}_${nm}_S${lastN||0}.json`:`suivi_${nm}_${today()}.json`;
@@ -383,14 +406,14 @@ async function sendToCoach(withM){if(!D.name){toast("Indique d'abord ton prénom
 function backup(){const f=new File([JSON.stringify({app:'thg-suivi-sauvegarde',savedAt:new Date().toISOString(),...D})],`sauvegarde-suivi-${slug(D.name)||'THG'}-${today()}.json`,{type:'application/json'});
  D.lastBackup=new Date().toISOString();save();download(f);toast('Sauvegarde téléchargée : garde ce fichier en lieu sûr')}
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
-async function shareAvancement(){const el=$('cardShot');if(!el)return;
+async function shareImage(id,base,title){const el=$(id);if(!el)return;const hide=[...el.querySelectorAll('.lvb:not(.on)')];
  try{if(!self.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
-  el.querySelectorAll('.lvb').forEach(b=>b.parentElement.style.display='none');
-  const cv=await html2canvas(el,{backgroundColor:'#FBF9F5',scale:2});
-  el.querySelectorAll('.lvb').forEach(b=>b.parentElement.style.display='');
+  hide.forEach(b=>b.style.visibility='hidden');
+  const cv=await html2canvas(el,{backgroundColor:'#FBF9F5',scale:2});hide.forEach(b=>b.style.visibility='');
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
-  await shareFile(new File([blob],`avancement-${slug(D.name)||'THG'}.png`,{type:'image/png'}),'Mon avancement','Image enregistrée : poste-la dans le groupe')}
- catch(e){el.querySelectorAll('.lvb').forEach(b=>b.parentElement.style.display='');toast("Partage impossible ici : fais une capture d'écran du haut de la page")}}
+  await shareFile(new File([blob],`${base}-${slug(D.name)||'THG'}.png`,{type:'image/png'}),title,'Image enregistrée : poste-la dans le groupe')}
+ catch(e){hide.forEach(b=>b.style.visibility='');toast("Partage impossible ici : fais une capture d'écran")}}
+const shareAvancement=()=>shareImage('cardShot','avancement','Mon avancement');
 
 // ---------- Réglages ----------
 function vSet(){const t=D.t||{p:0,v:0,c:0,f:0};
@@ -417,7 +440,7 @@ function vSet(){const t=D.t||{p:0,v:0,c:0,f:0};
 // ---------- Rendu ----------
 function render(){const a=$('app');
  if(view==='prog'){const needSetup=!D.name;
-  a.innerHTML=needSetup?head('<div class="day"><h1 style="text-align:left">Mon bilan</h1></div>')+vSetup():`<div class="seg" style="padding-top:calc(12px + env(safe-area-inset-top))"><button type="button" class="${sub==='bilan'?'on':''}" data-sub="bilan">Bilan</button><button type="button" class="${sub==='mes'?'on':''}" data-sub="mes">Mesures</button><button type="button" class="${sub==='av'?'on':''}" data-sub="av">Avancement</button></div>`+(sub==='av'?vAvanc():sub==='mes'?vMes():vBilan())}
+  a.innerHTML=needSetup?head('<div class="day"><h1 style="text-align:left">Mon bilan</h1></div>')+vSetup():`<div class="seg" style="padding-top:calc(12px + env(safe-area-inset-top))"><button type="button" class="${sub==='bilan'?'on':''}" data-sub="bilan">Bilan</button><button type="button" class="${sub==='mes'?'on':''}" data-sub="mes">Mesures</button><button type="button" class="${sub==='av'?'on':''}" data-sub="av">Avancement</button>${ED()?`<button type="button" class="${sub==='feu'?'on':''}" data-sub="feu">Feuille</button>`:''}</div>`+(sub==='av'?vAvanc():sub==='mes'?vMes():sub==='feu'&&ED()?vFeuille():vBilan())}
  else a.innerHTML=view==='day'?vDay():view==='week'?vWeek():vSet();
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
@@ -454,7 +477,9 @@ function render(){const a=$('app');
  on('b_send',async()=>{const inc=$('b_inc').checked;keepInputs();if(saveBilan()){render();await sendToCoach(inc)}});
  on('s_send',()=>sendToCoach($('s_inc').checked));
  on('shareAv',shareAvancement);
- a.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{const h=b.dataset.h,p=b.dataset.p;D.hab[h]=D.hab[h]||{};D.hab[h][p]=D.hab[h][p]===b.dataset.l?null:b.dataset.l;save();render()});
+ on('shareFeu',()=>shareImage('feuShot','feuille','Ma feuille de progression'));
+ a.querySelectorAll('[data-feuille]').forEach(b=>b.onclick=()=>{view='prog';sub='feu';render();scrollTo({top:0})});
+ a.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{const h=b.dataset.h,p=b.dataset.p;if(+p!==T.habOpen(ED(),today()))return;D.hab[h]=D.hab[h]||{};D.hab[h][p]=D.hab[h][p]===b.dataset.l?null:b.dataset.l;save();render()});
  // réglages
  on('saveT',()=>{let t=D.t;if(coachOk&&$('t_p')){t={};for(const[k]of FAM){const v=Math.round(+$('t_'+k).value);t[k]=Number.isFinite(v)?Math.min(20,Math.max(0,v)):0}}
   const c=$('edc').value.trim().toUpperCase();if(c&&!T.edition(c)){toast(`Code « ${c} » inconnu`);return}

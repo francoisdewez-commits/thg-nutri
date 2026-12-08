@@ -42,6 +42,13 @@ const RESSENTIS=['motivé·e','en progrès','fatigué·e','débordé·e','fier·
 const RESSENTIS_ALERTE=['débordé·e','découragé·e'];
 const NIVEAUX=[['decouvre','je découvre','D'],['entraine',"je m'entraîne",'E'],['maitrise','je maîtrise','M']];
 const POINTS=[1,6,12];
+// Feuille de progression : colonne d'habitudes ouverte (S1 en semaines 1-2, S6 en 6-7, S12 en 12-13), sinon null.
+function weekNumAny(e,date){return Math.floor(daysBetween(e.debut,date)/7)+1}
+function habOpen(e,td){if(!e)return null;const n=weekNumAny(e,td);return POINTS.find(p=>n>=p&&n<=p+1)||null}
+// Lettres D/E/M <-> niveaux internes
+const LV2L={decouvre:'D',entraine:'E',maitrise:'M'},L2LV={D:'decouvre',E:'entraine',M:'maitrise'};
+const levelOf=v=>v?(L2LV[v]||(LV2L[v]?v:null)):null;
+const RANK={decouvre:1,entraine:2,maitrise:3};
 // Phase du cycle (facultatif) notée avec une mesure : aide à lire les variations de poids.
 const CYCLE=[['regles','règles'],['apres','après les règles'],['milieu','milieu de cycle'],['avant','avant les règles']];
 // Tendance des mesures datées : moyenne des 14 derniers jours comparée à celle des 14 jours d'avant
@@ -82,5 +89,5 @@ function alerts(p,bl,td,vac){const out=[];const isVac=vac||(()=>false);
  return out}
 
 g.THG={FAM,iso,today,addDays,monday,daysBetween,mean,hasPortions,famScore,dayScore,portionsWeek,
- edition,edWeeks,edWeekOf,bilanOpen,openMondays,weekIdx,RESSENTIS,RESSENTIS_ALERTE,NIVEAUX,POINTS,CYCLE,measureTrendDates,mesuresFromBilans,regularity,trend,measureTrend,alerts};
+ edition,edWeeks,edWeekOf,bilanOpen,openMondays,weekIdx,RESSENTIS,RESSENTIS_ALERTE,NIVEAUX,POINTS,weekNumAny,habOpen,LV2L,L2LV,levelOf,RANK,CYCLE,measureTrendDates,mesuresFromBilans,regularity,trend,measureTrend,alerts};
 })(self);
