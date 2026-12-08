@@ -35,3 +35,6 @@ self.THG_EDITIONS = {
   ]
  }
 };
+
+// Édition de démonstration (données fictives) : sert à tester le tableau coach. À supprimer avant la vraie édition si on veut.
+self.THG_EDITIONS['N102-TEST']=Object.assign({},self.THG_EDITIONS['N102-E1'],{nom:'Nutrition 102 · édition test',debut:'2026-10-05'});

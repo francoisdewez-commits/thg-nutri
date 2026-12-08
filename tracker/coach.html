@@ -108,7 +108,7 @@ async function importFiles(files){const msgs=[];let ok=0;
    else if(newer&&(b.updatedAt||'')===(old.updatedAt||''))p.bilans[k]={...old,poids:b.poids,taille:b.taille}}
   if(newer)Object.assign(p,{prenom:o.participant.prenom||'?',initiale:o.participant.initiale||'',edition:o.edition||null,exportedAt:o.exportedAt,habitudes:o.habitudes||[],portions:o.portions||null,mesuresIncluses:!!o.mesuresIncluses});
   p.importedAt=new Date().toISOString();C.participants[id]=p;ok++}
- save();if(!groups().includes(G))G=groups()[0]||'';render();
+ save();if(!G||!groups().includes(G))G=groups()[0]||'';render();
  toast(`${ok} fichier${ok>1?'s':''} importé${ok>1?'s':''}`+(msgs.length?` · ${msgs.length} refusé${msgs.length>1?'s':''}`:''));
  $('importLog').innerHTML=msgs.length?`<div class="alerts"><h3>Fichiers refusés</h3><ul>${msgs.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>`:''}
 
@@ -135,7 +135,7 @@ function vGroup(){const ps=people(),cs=cols(),td=T.today(),e=T.edition(G);
  const tabs=`<div class="tabsE">${groups().map(g=>`<button type="button" data-g="${esc(g)}" class="${g===G?'on':''}">${g?esc(T.edition(g)?T.edition(g).nom:g):'Suivi individuel'}</button>`).join('')}</div>`;
  const alerts=al.length?`<div class="alerts"><h3>À surveiller (${al.length})</h3><ul>${al.map(({p,a})=>`<li><b>${esc(p.prenom)} ${esc(p.initiale)}</b> : ${esc(a.txt)}</li>`).join('')}</ul></div>`:'';
  const head=`<tr><th>Participant</th>${cs.map(c=>`<th title="${esc(c.defi||'')}" style="text-align:center">${esc(c.label)}${c.vacances?'<br><span style="font-size:9px">vac.</span>':''}</th>`).join('')}<th>Régularité</th><th>Énergie</th><th>Dernier ressenti</th><th>Dernier envoi</th></tr>`;
- const rows=ps.map(p=>{const s=st.get(p.id);return `<tr class="cl" data-id="${esc(p.id)}"><td><b>${esc(p.prenom)} ${esc(p.initiale)}</b>${s.alerts.length?' <span style="color:var(--red)" title="alerte">●</span>':''}</td>${cs.map(c=>{const b=p.bilans[c.key],v=b&&b.joursTenus!=null?b.joursTenus:null;return `<td style="text-align:center"><span class="cell ${cellCls(v,c.vacances&&v==null)}">${v==null?(c.vacances?'vac.':(c.lundi<=td?'·':'')):v+'/7'}</span></td>`}).join('')}
+ const rows=ps.map(p=>{const s=st.get(p.id);return `<tr class="cl" data-id="${esc(p.id)}"><td><b>${esc(p.prenom)} ${esc(p.initiale)}</b>${s.alerts.length?' <span style="color:var(--red)" title="alerte">●</span>':''}</td>${cs.map(c=>{const b=p.bilans[c.key],v=b&&b.joursTenus!=null?b.joursTenus:null;return `<td style="text-align:center"><span class="cell ${cellCls(v,c.vacances&&v==null)}">${v==null?(c.vacances?'vac.':(T.addDays(c.lundi,6)<td?'·':'')):v+'/7'}</span></td>`}).join('')}
   <td>${pct(s.reg.taux)}</td><td>${s.en.moy==null?'–':f1(s.en.moy)+' '+arrow(s.en.dir)}</td><td>${s.last&&s.last.ressenti?esc(s.last.ressenti):'–'}</td><td>${fmtD(p.exportedAt)}</td></tr>`}).join('');
  const avg=cs.map(c=>{const v=ps.map(p=>p.bilans[c.key]).filter(b=>b&&b.joursTenus!=null).map(b=>b.joursTenus);return v.length?T.mean(v):null});
  const foot=`<tr><td><b>Moyenne du groupe</b></td>${avg.map((v,i)=>`<td style="text-align:center"><span class="cell ${cellCls(v,cs[i].vacances&&v==null)}">${v==null?'':f1(v)}</span></td>`).join('')}<td colspan="4"></td></tr>`;
