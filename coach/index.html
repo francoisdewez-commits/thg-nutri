@@ -88,15 +88,13 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){toast('
 const keyOf=b=>b.semaine!=null?'S'+b.semaine:b.lundi;
 const groupOf=p=>p.edition||'';
 
-// ---------- Code PIN local (dissuasif : il protège l'écran, pas les données du navigateur) ----------
+// ---------- Code d'accès commun (dissuasif : il protège l'écran, pas les données du navigateur) ----------
+const CODE_H='f479da6fe55ed62ed0b5fb73e8df3f6f9c5d567f7efa3d5a10e6d1ef0631e2d5';
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('thg-coach:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function gate(){const has=!!localStorage.getItem(PINKEY);
- $('root').innerHTML=`<div class="gate card"><h2>${has?'Code PIN':'Choisis un code PIN'}</h2><p class="note">${has?"Entre ton code pour ouvrir l'espace coach.":"4 à 8 chiffres. Il protège l'accès à cet écran sur cet appareil. Les données restent ici, nulle part ailleurs."}</p>
- <form id="pf"><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Code PIN" autofocus>${has?'':'<br><input id="pin2" type="password" inputmode="numeric" maxlength="8" placeholder="confirmer" aria-label="Confirmer le code PIN">'}<br><button class="btn" type="submit" style="margin-top:14px">${has?'Ouvrir':'Enregistrer'}</button></form>
- ${has?'<p class="note" style="margin-top:14px">Code oublié ? Il faut effacer les données de ce site dans le navigateur, puis restaurer ta dernière sauvegarde du tableau.</p>':''}</div>`;
- $('pf').onsubmit=async e=>{e.preventDefault();const v=$('pin').value.trim();if(!/^\d{4,8}$/.test(v)){toast('4 à 8 chiffres');return}
-  if(!has){if(v!==$('pin2').value.trim()){toast('Les deux codes ne correspondent pas');return}localStorage.setItem(PINKEY,await sha(v));sessionStorage.setItem('thgCoachOk','1');start()}
-  else if(await sha(v)===localStorage.getItem(PINKEY)){sessionStorage.setItem('thgCoachOk','1');start()}else toast('Code incorrect')}}
+function gate(){$('root').innerHTML=`<div class="gate card"><h2>Code d'accès</h2><p class="note">Le même code que pour le calculateur de portions.</p>
+ <form id="pf"><input id="pin" type="password" autocomplete="off" autocapitalize="characters" maxlength="12" aria-label="Code d'accès" autofocus style="letter-spacing:.15em"><br><button class="btn" type="submit" style="margin-top:14px">Ouvrir</button></form></div>`;
+ $('pf').onsubmit=async e=>{e.preventDefault();const v=$('pin').value.trim().toUpperCase();
+  if(await sha(v)===CODE_H){try{localStorage.setItem(PINKEY,CODE_H)}catch(x){}start()}else{toast('Code incorrect');$('pin').value=''}}}
 
 // ---------- Import ----------
 function validFile(o){return o&&o.schema==='thg-n102-suivi/1'&&o.participant&&o.participant.id&&Array.isArray(o.bilans)}
@@ -237,7 +235,7 @@ function start(){load();G=groups()[0]||'';
  $('rs').onclick=()=>$('rsF').click();
  $('rsF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o||o.app!=='thg-coach'||!o.participants)throw 0;C={participants:o.participants};save();G=groups()[0]||'';sel=null;render();toast('Tableau restauré')}).catch(()=>toast("Ce fichier n'est pas une sauvegarde du tableau coach"))};
  render()}
-if(sessionStorage.getItem('thgCoachOk')&&localStorage.getItem(PINKEY))start();else gate();
+if(localStorage.getItem(PINKEY)===CODE_H)start();else gate();
 </script>
 </body>
 </html>

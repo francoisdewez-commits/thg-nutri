@@ -2,7 +2,7 @@
 // Les fichiers de l'app sont servis depuis le cache de leur version. Une nouvelle version
 // (changer V ci-dessous à CHAQUE mise en ligne) s'installe en arrière-plan et attend :
 // l'app affiche alors « Nouvelle version disponible » et bascule quand on touche le bandeau.
-const V='thg-coach-v1';
+const V='thg-coach-v2';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','../tracker/core.js','../tracker/editions.js','../tracker/update.js','../tracker/qrcode.js'];
 const coreUrls=new Set(CORE.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(p=>new Request(p,{cache:'reload'})))))});

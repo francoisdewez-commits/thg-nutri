@@ -214,7 +214,7 @@ const backupLate=()=>hasData()&&(!D.lastBackup||T.daysBetween(D.lastBackup.slice
 
 let view='day',cur=today(),sub='bilan',bWeek=null;
 // Modification des portions et accès au calculateur : réservés à la coach (code dissuasif, vérifié par empreinte).
-const COACH_H='f85930085dc111807ca955b4573620de59c0984f657a6d858ae6e3d001348470',CALC='https://www.thehomegym1410.com/calculateur-de-portions';
+const COACH_H='030dc4c7eef6e2ddee8be6ed94062668ab8b24a7f6e66b82b60df7cf6712b3ea',CALC='https://www.thehomegym1410.com/calculateur-de-portions';
 let coachOk=false,coachAsk=false;
 async function sha(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('thg-track:'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function ring(p,size){const R=40,L=2*Math.PI*R,v=p==null?0:p;return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(251,249,245,.15)" stroke-width="12"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="#cbb081" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(v*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-family="Jost,sans-serif" font-size="22" font-weight="600" fill="#fbf9f5">${p==null?'–':Math.round(v*100)+'%'}</text></svg>`}
@@ -388,7 +388,7 @@ function vSet(){const t=D.t||{p:0,v:0,c:0,f:0};
  <p class="note" style="margin:8px 0 0">Après le calcul, scanne le nouveau QR code ou ouvre le nouveau lien sur ce téléphone : les portions se mettent à jour toutes seules.</p>`
  :`<p style="margin:0 0 6px;font-size:16px">${D.t?`<b>${D.t.p}</b> paumes · <b>${D.t.v}</b> poings · <b>${D.t.c}</b> mains en coupe · <b>${D.t.f}</b> pouces`:'<span class="note">Pas encore réglées.</span>'}</p>
  <p class="note" style="margin:0 0 8px">Tes portions sont fixées par ta coach. Pour les recalculer ou les modifier, demande-lui.</p>
- <div id="coachBox" class="${coachAsk?'':'hide'}"><div class="row" style="margin:0"><label for="coachCode">Code coach</label><input id="coachCode" type="password" inputmode="numeric" autocomplete="off" maxlength="10" style="width:120px"></div><div class="acts"><button type="button" class="btn" id="coachOk">Valider</button></div></div>
+ <div id="coachBox" class="${coachAsk?'':'hide'}"><div class="row" style="margin:0"><label for="coachCode">Code coach</label><input id="coachCode" type="password" autocomplete="off" autocapitalize="characters" maxlength="12" style="width:140px"></div><div class="acts"><button type="button" class="btn" id="coachOk">Valider</button></div></div>
  ${coachAsk?'':'<button type="button" class="btn gh" id="coachAskBtn">Recalculer / modifier (coach)</button>'}`}</div>
  <div class="acts" style="margin:0 0 14px"><button type="button" class="btn" id="saveT">Enregistrer</button></div>
  <div class="card"><h3>Mes données</h3><p class="note" style="margin:0">Ton suivi reste uniquement sur ce téléphone. Sauvegarde-le pour pouvoir le restaurer sur un nouveau téléphone ou navigateur.${D.lastBackup?` Dernière sauvegarde : ${esc(fmtShort(D.lastBackup.slice(0,10)))}.`:''}</p>
@@ -435,7 +435,7 @@ function render(){const a=$('app');
   const c=$('edc').value.trim().toUpperCase();if(c&&!T.edition(c)){toast(`Code « ${c} » inconnu`);return}
   D.t=t;D.name=$('nm').value.trim().slice(0,40);D.initiale=$('ini').value.trim().slice(0,2).toUpperCase();D.edition=c||null;const td=D.days[today()];if(td&&t)td.t={...t};coachOk=false;coachAsk=false;save();toast('Enregistré');view='day';cur=today();render()});
  on('coachAskBtn',()=>{coachAsk=true;render();const c=$('coachCode');if(c)c.focus()});
- on('coachOk',async()=>{const v=$('coachCode').value.trim();if(await sha(v)===COACH_H){coachOk=true;coachAsk=false;render();toast('Mode coach activé')}else{toast('Code incorrect');$('coachCode').value=''}});
+ on('coachOk',async()=>{const v=$('coachCode').value.trim().toUpperCase();if(await sha(v)===COACH_H){coachOk=true;coachAsk=false;render();toast('Mode coach activé')}else{toast('Code incorrect');$('coachCode').value=''}});
  on('imp',()=>$('impF').click());
  const f=$('impF');if(f)f.onchange=()=>{const file=f.files[0];if(!file)return;file.text().then(tx=>{const o=JSON.parse(tx);if(!o||typeof o.days!=='object')throw 0;const keep=D.id;D=normalize(o);if(!o.id)D.id=keep;save();toast('Suivi restauré');view='day';render()}).catch(()=>toast("Ce fichier n'est pas une sauvegarde du suivi"))};
  on('wipe',()=>$('wipeQ').classList.remove('hide'));
