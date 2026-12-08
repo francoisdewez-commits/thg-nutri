@@ -41,7 +41,17 @@ function weekIdx(b){return b.semaine!=null?b.semaine:Math.round(daysBetween('202
 const RESSENTIS=['motivé·e','en progrès','fatigué·e','débordé·e','fier·ère','découragé·e'];
 const RESSENTIS_ALERTE=['débordé·e','découragé·e'];
 const NIVEAUX=[['decouvre','je découvre','D'],['entraine',"je m'entraîne",'E'],['maitrise','je maîtrise','M']];
-const POINTS=[1,6,12]; // feuille de progression : niveaux cochés en S1, S6 et S12
+const POINTS=[1,6,12];
+// Phase du cycle (facultatif) notée avec une mesure : aide à lire les variations de poids.
+const CYCLE=[['regles','règles'],['apres','après les règles'],['milieu','milieu de cycle'],['avant','avant les règles']];
+// Tendance des mesures datées : moyenne des 14 derniers jours comparée à celle des 14 jours d'avant
+// (fenêtre de 4 semaines finissant à la dernière mesure). Pas de valeur du jour mise en avant.
+function measureTrendDates(entries,key,seuil){const e=(entries||[]).filter(x=>x&&x[key]!=null&&x.date).sort((a,b)=>a.date<b.date?-1:1);if(e.length<2)return null;
+ const last=e[e.length-1].date,win=e.filter(x=>daysBetween(x.date,last)<28);if(win.length<2)return null;
+ const a=win.filter(x=>daysBetween(x.date,last)>=14).map(x=>x[key]),b=win.filter(x=>daysBetween(x.date,last)<14).map(x=>x[key]);
+ const d=(a.length&&b.length)?mean(b)-mean(a):win[win.length-1][key]-win[0][key];return {delta:d,stable:Math.abs(d)<(seuil||.5),n:win.length}}
+// Anciennes mesures notées dans les bilans -> mesures datées (dimanche de la semaine).
+function mesuresFromBilans(bilans){return (bilans||[]).filter(b=>b&&(b.poids!=null||b.taille!=null)&&b.lundi).map(b=>({date:addDays(b.lundi,6),poids:b.poids??null,taille:b.taille??null,cycle:null}))} // feuille de progression : niveaux cochés en S1, S6 et S12
 
 // Semaines attendues pour la régularité : écoulées (fenêtre de bilan fermée) ou déjà remplies, hors vacances.
 // weeks: [{key, lundi, vacances}] ; bilans: {key: bilan}
@@ -72,5 +82,5 @@ function alerts(p,bl,td,vac){const out=[];const isVac=vac||(()=>false);
  return out}
 
 g.THG={FAM,iso,today,addDays,monday,daysBetween,mean,hasPortions,famScore,dayScore,portionsWeek,
- edition,edWeeks,edWeekOf,bilanOpen,openMondays,weekIdx,RESSENTIS,RESSENTIS_ALERTE,NIVEAUX,POINTS,regularity,trend,measureTrend,alerts};
+ edition,edWeeks,edWeekOf,bilanOpen,openMondays,weekIdx,RESSENTIS,RESSENTIS_ALERTE,NIVEAUX,POINTS,CYCLE,measureTrendDates,mesuresFromBilans,regularity,trend,measureTrend,alerts};
 })(self);

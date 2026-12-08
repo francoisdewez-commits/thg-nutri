@@ -109,7 +109,7 @@ async function importFiles(files){const msgs=[];let ok=0;
   for(const b of o.bilans){if(!b||(!b.lundi&&b.semaine==null))continue;const k=keyOf(b),old=p.bilans[k];
    if(!old||(b.updatedAt||'')>(old.updatedAt||''))p.bilans[k]=b;
    else if(newer&&(b.updatedAt||'')===(old.updatedAt||''))p.bilans[k]={...old,poids:b.poids,taille:b.taille}}
-  if(newer)Object.assign(p,{prenom:o.participant.prenom||'?',initiale:o.participant.initiale||'',edition:o.edition||null,exportedAt:o.exportedAt,habitudes:o.habitudes||[],portions:o.portions||null,mesuresIncluses:!!o.mesuresIncluses});
+  if(newer)Object.assign(p,{prenom:o.participant.prenom||'?',initiale:o.participant.initiale||'',edition:o.edition||null,exportedAt:o.exportedAt,habitudes:o.habitudes||[],portions:o.portions||null,mesuresIncluses:!!o.mesuresIncluses,mesures:Array.isArray(o.mesures)&&o.mesures.length?o.mesures:T.mesuresFromBilans(o.bilans)});
   p.importedAt=new Date().toISOString();C.participants[id]=p;ok++}
  save();if(!G||!groups().includes(G))G=groups()[0]||'';render();
  toast(`${ok} fichier${ok>1?'s':''} importé${ok>1?'s':''}`+(msgs.length?` · ${msgs.length} refusé${msgs.length>1?'s':''}`:''));
@@ -178,9 +178,9 @@ function vPerson(p){const cs=cols(),td=T.today(),s=pStats(p),e=T.edition(G),b=bl
  const shown=cs.filter(c=>c.lundi<=td||p.bilans[c.key]);
  const items=shown.map(c=>({l:c.label,b:p.bilans[c.key],v:p.bilans[c.key]&&p.bilans[c.key].joursTenus!=null?p.bilans[c.key].joursTenus:null,vac:c.vacances}));
  const mots=b.filter(x=>x.mot||x.ressenti).reverse();
- const ser=k=>b.map(x=>({idx:T.weekIdx(x),val:x[k]}));
- const mt=(k,u,sl)=>{const x=T.measureTrend(ser(k),sl);return x==null?'–':x.stable?'stable':`${x.delta>0?'+':'−'}${f1(Math.abs(x.delta))} ${u}`};
- const hasM=b.some(x=>x.poids!=null||x.taille!=null);
+ const mes=(p.mesures&&p.mesures.length?p.mesures:T.mesuresFromBilans(b)).slice().sort((x,y)=>x.date<y.date?1:-1);
+ const mt=(k,u,sl)=>{const x=T.measureTrendDates(mes,k,sl);return x==null?'–':x.stable?'stable':`${x.delta>0?'+':'−'}${f1(Math.abs(x.delta))} ${u}`};
+ const hasM=mes.length>0,CYC=Object.fromEntries(T.CYCLE);
  const pw=p.portions&&p.portions.semaines||[],ci=p.portions&&p.portions.cibles;
  const NV=Object.fromEntries(T.NIVEAUX.map(n=>[n[0],n]));
  return `<button type="button" class="back" id="back">‹ Retour au groupe</button>
@@ -194,7 +194,8 @@ function vPerson(p){const cs=cols(),td=T.today(),s=pStats(p),e=T.edition(G),b=bl
  <div class="card"><h3>Mots libres</h3>${mots.length?`<table><tbody>${mots.map(x=>`<tr><td>${x.semaine!=null?'S'+x.semaine:fmtD(x.lundi)}</td><td>${esc(x.ressenti||'')}</td><td style="white-space:normal">${esc(x.mot||'')}</td></tr>`).join('')}</tbody></table>`:"<p class=\"note\">Aucun pour l'instant.</p>"}</div>
  </div>
  <div class="grid">
- <div class="card"><h3>Mesures</h3>${hasM?`<div class="kpis"><div class="kpi"><b>${mt('taille','cm',.5)}</b><span>tour de taille, tendance 4 semaines</span></div><div class="kpi"><b>${mt('poids','kg',.3)}</b><span>poids, tendance 4 semaines</span></div></div>`:`<p class="note">${p.mesuresIncluses?'Pas de mesures renseignées.':'Non partagées par le participant.'}</p>`}</div>
+ <div class="card"><h3>Mesures</h3>${hasM?`<div class="kpis"><div class="kpi"><b>${mt('taille','cm',.5)}</b><span>tour de taille, tendance 4 semaines</span></div><div class="kpi"><b>${mt('poids','kg',.3)}</b><span>poids, tendance 4 semaines</span></div></div>
+ <table style="margin-top:8px"><tbody>${mes.slice(0,12).map(x=>`<tr><td>${fmtD(x.date)}</td><td>${x.poids!=null?f1(x.poids)+' kg':''}</td><td>${x.taille!=null?f1(x.taille)+' cm':''}</td><td class="note">${x.cycle?esc(CYC[x.cycle]||''):''}</td></tr>`).join('')}</tbody></table>${mes.length>12?`<p class="note">${mes.length-12} mesure(s) plus ancienne(s) non affichée(s).</p>`:''}`:`<p class="note">${p.mesuresIncluses?'Pas de mesures renseignées.':'Non partagées par le participant.'}</p>`}</div>
  <div class="card"><h3>Portions, régularité par semaine</h3>${pw.length?`<table><tbody>${pw.slice(-8).map(w=>`<tr><td>sem. du ${fmtD(w.lundi)}</td><td>${pct(w.regularite)}</td><td class="note">${w.joursNotes} j notés</td></tr>`).join('')}</tbody></table>`:"<p class=\"note\">Le participant ne suit pas ses portions dans l'app.</p>"}</div>
  </div>
  <button type="button" class="btn gh sm" id="del">Retirer ce participant</button> <span id="delQ" class="hide"><button type="button" class="btn red sm" id="delY">Oui, retirer ${esc(p.prenom)}</button></span>`}

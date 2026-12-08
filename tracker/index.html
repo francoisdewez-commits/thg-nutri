@@ -179,12 +179,16 @@ const cap=s=>s.replace(/^./,c=>c.toUpperCase());
 // D = {v:2, id, name, initiale, edition, t, ch, days:{date:{p,v,c,f,t,d}}, bilans:{lundi:{...}}, hab:{hid:{1,6,12}}, lastBackup}
 let D;
 function newId(){try{return crypto.randomUUID()}catch(e){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}}
-function blank(){return {v:2,id:newId(),name:'',initiale:'',edition:null,t:null,ch:{},days:{},bilans:{},hab:{},lastBackup:null}}
+function blank(){return {v:2,id:newId(),name:'',initiale:'',edition:null,t:null,ch:{},days:{},bilans:{},hab:{},mesures:[],lastBackup:null}}
 function normalize(o){const d=Object.assign(blank(),o||{});d.ch=d.ch||{};d.days=d.days||{};d.bilans=d.bilans||{};d.hab=d.hab||{};if(!d.id)d.id=newId();
  if(o&&o.v!==2){// v1 : énergie et poids notés au jour -> bilans de la semaine
   const byW={};for(const[k,r]of Object.entries(d.days)){if(r.e||r.w){const m=monday(k);(byW[m]=byW[m]||{e:[],w:[]});if(r.e)byW[m].e.push(r.e);if(r.w)byW[m].w.push(r.w)}delete r.e;delete r.w}
   for(const[m,x]of Object.entries(byW)){const b=d.bilans[m]||{};if(x.e.length&&b.energie==null)b.energie=Math.round(T.mean(x.e));if(x.w.length&&b.poids==null)b.poids=x.w[x.w.length-1];b.updatedAt=b.updatedAt||new Date().toISOString();d.bilans[m]=b}
   d.v=2}
+ // mesures datées (plusieurs par semaine possibles) ; reprise des anciennes mesures notées dans les bilans
+ if(!Array.isArray(d.mesures))d.mesures=[];
+ for(const[l,b]of Object.entries(d.bilans)){if(b.poids!=null||b.taille!=null){d.mesures.push({id:newId(),date:addDays(l,6),poids:b.poids??null,taille:b.taille??null,cycle:null})}delete b.poids;delete b.taille}
+ d.mesures.forEach(x=>{if(!x.id)x.id=newId()});
  if(d.edition&&!T.edition(d.edition))d.edition=null;return d}
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}D=normalize(o);save(true)}
 function save(silent){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){if(!silent)toast("Impossible d'enregistrer sur cet appareil")}}
@@ -193,7 +197,10 @@ const ED=()=>T.edition(D.edition);
 const coachName=()=>(ED()&&ED().coach)||'ta coach';
 // Semaine du programme pour un lundi : {n, w} ou null
 function progWeek(mon){const e=ED();if(!e)return null;const n=T.edWeekOf(e,mon);return n?{n,w:e.semaines[n-1]}:null}
-function defiOf(day){const pw=progWeek(monday(day));return pw?pw.w.defi:(D.ch[monday(day)]||'')}
+function defiOf(day){const m=monday(day),pw=progWeek(m);if(pw)return pw.w.defi;
+ // hors programme : le défi reste valable les semaines suivantes tant qu'on ne le change pas
+ const ks=Object.keys(D.ch).filter(k=>D.ch[k]).sort();const prev=ks.filter(k=>k<=m).pop();if(prev)return D.ch[prev];
+ const next=ks.find(k=>k>m&&T.daysBetween(m,k)<=7);return next?D.ch[next]:''}
 
 // Lien du calculateur ou de la coach : #c=paumes.poings.mains.pouces & n=Prénom & d=défi & e=édition
 function readHash(){const h=location.hash.slice(1);if(!h)return;const q=new URLSearchParams(h);
@@ -282,20 +289,20 @@ function vBilan(){const e=ED(),td=today();const opens=T.openMondays(td).filter(m
  if(!bWeek||!opens.includes(bWeek))bWeek=opens.find(m=>!D.bilans[m])||opens[0];
  const m=bWeek,pw=progWeek(m),b=readDraft(),defi=defiOf(m);
  const ticks=[...Array(7)].filter((_,i)=>D.days[addDays(m,i)]&&D.days[addDays(m,i)].d).length;
- const jt=b.joursTenus!=null?b.joursTenus:(ticks||null);
+ const tracked=[...Array(7)].some((_,i)=>D.days[addDays(m,i)]);
+ const jt=b.joursTenus!=null?b.joursTenus:(tracked?ticks:null);
  const sc=(k,l)=>`<div class="sc"><span>${l}</span><div class="g5">${[1,2,3,4,5].map(i=>`<button type="button" class="ch ${b[k]===i?'on':''}" data-s="${k}" data-v="${i}" aria-label="${l} ${i}">${i}</button>`).join('')}</div></div>`;
- return `<div class="ph"><div class="kick">${pw?`Nutrition 102 · Semaine ${pw.n}`:'Bilan de la semaine'}</div><h1>Ton bilan de la semaine</h1><p>Moins d'une minute. Tes réponses restent sur ton téléphone.</p></div>
+ return `<div class="ph"><div class="kick">${pw?`Nutrition 102 · Semaine ${pw.n}`:'Bilan de la semaine'}</div><h1>Ton bilan de la semaine</h1><p>Semaine du ${esc(fmtShort(m))} au ${esc(fmtShort(addDays(m,6)))} · moins d'une minute.</p></div>
  <main style="padding-top:18px">${opens.length>1?`<div class="chips" style="margin-bottom:16px">${opens.map(x=>`<button type="button" class="chip ${x===m?'on':''}" data-bw="${x}">${progWeek(x)?'S'+progWeek(x).n:'Sem. du '+esc(fmtShort(x))}${D.bilans[x]?' ✓':''}</button>`).join('')}</div>`:''}
  ${pw&&pw.w.vacances?`<div class="banner">Semaine de vacances : ton bilan est facultatif, elle ne compte pas comme manquée.</div>`:''}
- <div class="blk"><div class="lab">Défi de la semaine</div>${defi?`<div style="font-size:16px;margin:4px 0 10px">${esc(defi)}</div>`:`<div class="row" style="margin:6px 0 12px"><input class="line" id="b_defi" maxlength="140" placeholder="Quel était ton défi ? Ex. un poing de légumes à chaque repas"><button type="button" class="btn" id="b_defiOk">OK</button></div>`}
- <div style="font-size:14px;margin-bottom:8px">Combien de jours l'as-tu tenu ?${ticks?` <span class="note">(${ticks} coché${ticks>1?'s':''} dans l'app)</span>`:''}</div>
+ <div class="blk"><div class="lab">Défi de la semaine</div>${defi?`<div style="font-size:16px;margin:4px 0 10px">${esc(defi)}</div>`:`<p class="note" style="margin:4px 0 8px">Écris le défi de cette semaine.</p><div class="row" style="margin:0 0 12px"><input class="w" id="b_defi" style="width:100%" maxlength="140" placeholder="Ex. un poing de légumes à chaque repas"><button type="button" class="btn" id="b_defiOk">OK</button></div>`}
+ <div style="font-size:14px;margin-bottom:8px">Combien de jours l'as-tu tenu ?</div>
+ ${tracked&&b.joursTenus==null?`<p class="note" style="margin:-2px 0 8px">Calculé à partir de tes coches : <b>${ticks} jour${ticks>1?'s':''}</b>. Corrige si besoin.</p>`:''}
  <div class="g8">${[0,1,2,3,4,5,6,7].map(i=>`<button type="button" class="ch ${jt===i?'on':''}" data-j="${i}">${i}</button>`).join('')}</div></div>
  <div class="blk"><div class="lab">Cette semaine, de 1 à 5</div>${sc('energie','Énergie')}${sc('faim','Faim')}${sc('sommeil','Sommeil')}<p class="note" style="margin:8px 0 0">1 = très bas, 5 = très bon. Faim : 1 = difficile à gérer, 5 = bien gérée.</p></div>
  <div class="blk"><div class="lab" style="margin-bottom:8px">Je me sens…</div><div class="chips">${T.RESSENTIS.map(x=>`<button type="button" class="chip ${b.ressenti===x?'on':''}" data-r="${esc(x)}">${esc(x)}</button>`).join('')}</div>
  <label style="display:block;font-size:13px;color:var(--soft);margin:12px 0 4px" for="b_mot">Un mot de plus ? (facultatif)</label><input id="b_mot" class="line" maxlength="80" value="${esc(b.mot||'')}"></div>
- <details class="opt blk" ${b._open||b.poids||b.taille?'open':''}><summary>+ Mesures (facultatif)</summary><p class="note" style="margin:8px 0">Facultatif, pour voir une tendance, pas un objectif.</p>
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label for="b_p" style="font-size:13px">Poids (kg)</label><input id="b_p" class="line" inputmode="decimal" value="${esc(b._p!=null?b._p:b.poids!=null?String(b.poids).replace('.',','):'')}"></div><div><label for="b_t" style="font-size:13px">Tour de taille (cm)</label><input id="b_t" class="line" inputmode="decimal" value="${esc(b._t!=null?b._t:b.taille!=null?String(b.taille).replace('.',','):'')}"></div></div></details>
- <label class="ck"><input type="checkbox" id="b_inc" ${b._inc?'checked':''}> <span>Inclure mes mesures (poids, tour de taille) dans l'envoi à ${esc(coachName())}</span></label>
+ <label class="ck"><input type="checkbox" id="b_inc" ${b._inc?'checked':''}> <span>Inclure mes mesures (poids, tour de taille, cycle) dans l'envoi à ${esc(coachName())}</span></label>
  <button type="button" class="cta" id="b_send">Enregistrer et envoyer à ${esc(coachName())}</button>
  <button type="button" class="cta2" id="b_save">Enregistrer seulement</button>
  <p class="note" style="text-align:center;margin:12px 0 0">Tes réponses restent sur ton téléphone. Elles ne partent que quand tu les envoies.</p>
@@ -306,15 +313,12 @@ function readDraft(){const m=bWeek;const b=Object.assign({},D.bilans[m]||{},draf
 function numIn(id){const v=$(id)&&$(id).value.trim();if(!v)return null;const x=parseFloat(v.replace(',','.'));return Number.isFinite(x)?Math.round(x*10)/10:NaN}
 function saveBilan(){const m=bWeek;const b=readDraft();for(const k of['_p','_t','_inc','_open'])delete b[k];
  const ticks=[...Array(7)].filter((_,i)=>D.days[addDays(m,i)]&&D.days[addDays(m,i)].d).length;
- if(b.joursTenus==null)b.joursTenus=ticks||null;
+ if(b.joursTenus==null&&[...Array(7)].some((_,i)=>D.days[addDays(m,i)]))b.joursTenus=ticks;
  if(b.joursTenus==null){toast('Indique combien de jours tu as tenu le défi (0 à 7)');return false}
- const p=numIn('b_p'),t=numIn('b_t');
- if(Number.isNaN(p)||(p!=null&&(p<30||p>250))){toast('Poids : un nombre en kg, par ex. 72,5');return false}
- if(Number.isNaN(t)||(t!=null&&(t<40||t>200))){toast('Tour de taille : un nombre en cm, par ex. 84');return false}
- b.poids=p;b.taille=t;b.mot=($('b_mot').value||'').trim().slice(0,80);b.updatedAt=new Date().toISOString();
+ b.mot=($('b_mot').value||'').trim().slice(0,80);b.updatedAt=new Date().toISOString();
  D.bilans[m]=b;draft=null;save();return true}
 
-function hasMeasures(){return Object.values(D.bilans).some(b=>b.poids!=null||b.taille!=null)}
+function hasMeasures(){return D.mesures.length>0}
 function vAvanc(){const e=ED(),td=today(),bl=bilanList(),ws=myWeeks();
  const reg=T.regularity(ws,D.bilans,td);
  const shown=e?T.edWeeks(e).filter(w=>w.lundi<=td):bl.slice(-8).map(b=>({lundi:b.lundi,n:null}));
@@ -328,8 +332,7 @@ function vAvanc(){const e=ED(),td=today(),bl=bilanList(),ws=myWeeks();
   habs=`<div class="blk"><div class="lab" style="margin-bottom:6px">Mes habitudes · S1 → S6 → S12</div>${cp?`<p class="note" style="margin:0 0 8px">Point S${cp} : coche ton niveau pour chaque habitude. D je découvre · E je m'entraîne · M je maîtrise.</p>`:''}
   ${e.habitudes.map(h=>{const lv=D.hab[h.id]||{};const path=pts.map(p=>lv[p]?`<span class="lv ${lv[p]}">${T.NIVEAUX.find(n=>n[0]===lv[p])[2]}</span>`:'<span class="note">·</span>').join(' <span class="note">→</span> ');
    return `<div class="rw" style="flex-wrap:wrap"><div style="flex:1;min-width:150px;font-size:14px">${esc(h.libelle)}</div><div>${path}</div>${cp?`<div style="width:100%;display:flex;gap:6px;justify-content:flex-end;margin-top:6px">${T.NIVEAUX.map(n=>`<button type="button" class="lvb ${lv[cp]===n[0]?'on':''}" data-h="${h.id}" data-p="${cp}" data-l="${n[0]}" aria-label="${esc(h.libelle)} : ${n[1]}">${n[2]}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`}
- const ser=k=>bl.map(b=>({idx:T.weekIdx(b),val:b[k]}));
- const mt=k=>T.measureTrend(ser(k),k==='poids'?.3:.5);
+ const mt=k=>T.measureTrendDates(D.mesures,k,k==='poids'?.3:.5);
  const mtx=(x,u)=>x==null?'pas assez de données':x.stable?'stable':`${x.delta>0?'+':'−'}${f1(Math.abs(x.delta))} ${u}`;
  const meas=hasMeasures()?`<div class="card"><div class="lab">Mesures (facultatif) · tendance sur 4 semaines</div><div style="display:flex;gap:24px;margin-top:8px"><div><div style="font-size:22px;font-weight:300">${mtx(mt('taille'),'cm')}</div><div class="note">tour de taille</div></div><div><div style="font-size:22px;font-weight:300">${mtx(mt('poids'),'kg')}</div><div class="note">poids</div></div></div><p class="note" style="margin:8px 0 0">Visible seulement par toi. Pas dans l'image partagée.</p></div>`:'';
  return `<div id="cardShot"><div class="ph"><div class="kick">${e?'Nutrition 102 · Mon avancement':'Mon avancement'}</div><h1>${esc(D.name||'Toi')}, ${e?`tes ${done} première${done>1?'s':''} semaine${done>1?'s':''}`:'tes dernières semaines'}</h1></div>
@@ -339,8 +342,22 @@ function vAvanc(){const e=ED(),td=today(),bl=bilanList(),ws=myWeeks();
  <div class="blk"><div class="lab" style="margin-bottom:4px">Mon ressenti · 4 dernières semaines</div>${feel}</div>${habs}</main></div>
  <main style="padding-top:0">${meas}<div class="share"><div class="lab">À partager</div><p style="margin:6px 0 12px;font-size:15px;font-weight:300;line-height:1.5">Envoie cette image dans le groupe avant l'atelier. Tes mesures n'y sont pas.</p><button type="button" id="shareAv">Partager mon avancement</button></div>${sendCard()}</main>`}
 
+const CYC=Object.fromEntries(T.CYCLE);
+function vMes(){const td=today(),ms=[...D.mesures].sort((a,b)=>a.date<b.date?1:-1);
+ const mt=k=>T.measureTrendDates(D.mesures,k,k==='poids'?.3:.5),mtx=(x,u)=>x==null?'pas assez de mesures':x.stable?'stable':`${x.delta>0?'+':'−'}${f1(Math.abs(x.delta))} ${u}`;
+ return `<div class="ph"><div class="kick">Facultatif</div><h1>Mes mesures</h1><p>Pour voir une tendance, pas un objectif. Plusieurs mesures par semaine, c'est encore mieux.</p></div>
+ <main style="padding-top:18px"><div class="card"><h3>Nouvelle mesure</h3>
+ <div class="row"><label for="m_d">Date</label><input id="m_d" type="date" max="${td}" value="${td}" style="width:170px"></div>
+ <div class="row"><label for="m_p">Poids (kg)</label><input id="m_p" inputmode="decimal" placeholder="72,5" style="width:110px"></div>
+ <div class="row"><label for="m_t">Tour de taille (cm)</label><input id="m_t" inputmode="decimal" placeholder="84" style="width:110px"></div>
+ <div class="row"><label for="m_c">Cycle <span class="note">facultatif</span></label><select id="m_c" style="width:170px;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--cream)"><option value="">—</option>${T.CYCLE.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
+ <p class="note" style="margin:0">Conseil : le matin, à jeun, après être passé·e aux toilettes. Le poids varie avec l'eau, le sel, l'entraînement et le cycle : c'est la tendance qui compte.</p>
+ <div class="acts"><button type="button" class="btn" id="m_add">Ajouter</button></div></div>
+ ${ms.length?`<div class="card"><div class="lab">Tendance sur 4 semaines</div><div style="display:flex;gap:24px;margin-top:8px"><div><div style="font-size:22px;font-weight:300">${mtx(mt('poids'),'kg')}</div><div class="note">poids</div></div><div><div style="font-size:22px;font-weight:300">${mtx(mt('taille'),'cm')}</div><div class="note">tour de taille</div></div></div><p class="note" style="margin:8px 0 0">Moyenne des 2 dernières semaines comparée aux 2 semaines d'avant.</p></div>
+ <div class="card"><h3>Historique</h3>${ms.map(x=>`<div class="rw"><div style="width:92px">${esc(fmtShort(x.date))}</div><div style="flex:1">${x.poids!=null?f1(x.poids)+' kg':''}${x.poids!=null&&x.taille!=null?' · ':''}${x.taille!=null?f1(x.taille)+' cm':''}${x.cycle?` <span class="note">· ${esc(CYC[x.cycle]||'')}</span>`:''}</div><button type="button" class="lnk" style="padding:0" data-mdel="${esc(x.id)}" aria-label="Supprimer la mesure du ${esc(fmtShort(x.date))}">supprimer</button></div>`).join('')}</div>`:''}
+ <p class="note" style="text-align:center">Tes mesures restent sur ton téléphone. Elles ne partent chez ${esc(coachName())} que si tu coches « Inclure mes mesures » à l'envoi.</p></main>`}
 function sendCard(){return `<div class="card" style="margin-top:12px"><h3>Envoyer à ${esc(coachName())}</h3><p class="note" style="margin:0 0 8px">Un fichier avec tous tes bilans depuis le début : si un envoi se perd, le suivant rattrape tout.</p>
- <label class="ck" style="margin-top:0"><input type="checkbox" id="s_inc"> <span>Inclure mes mesures (poids, tour de taille)</span></label><button type="button" class="btn" id="s_send">Envoyer mon bilan à ${esc(coachName())}</button></div>`}
+ <label class="ck" style="margin-top:0"><input type="checkbox" id="s_inc"> <span>Inclure mes mesures (poids, tour de taille, cycle)</span></label><button type="button" class="btn" id="s_send">Envoyer mon bilan à ${esc(coachName())}</button></div>`}
 function backupBanner(){return `<div class="banner" style="margin-top:14px">Pas de sauvegarde de ton suivi depuis 4 semaines. <button type="button" data-backup>Sauvegarder maintenant</button></div>`}
 
 // ---------- Export / partage / sauvegarde ----------
@@ -349,8 +366,9 @@ function exportFile(withMeasures){const e=ED(),bl=bilanList();
  const lastN=bl.length?bl[bl.length-1].semaine:null;
  const mons=[...new Set(Object.keys(D.days).filter(logged).map(monday))].sort();
  const body={schema:'thg-n102-suivi/1',edition:D.edition||null,participant:{id:D.id,prenom:D.name||'',initiale:D.initiale||''},exportedAt:new Date().toISOString(),
-  bilans:bl.map(b=>({semaine:b.semaine,lundi:b.lundi,joursTenus:b.joursTenus??null,energie:b.energie??null,faim:b.faim??null,sommeil:b.sommeil??null,ressenti:b.ressenti||null,mot:b.mot||'',poids:withMeasures?(b.poids??null):null,taille:withMeasures?(b.taille??null):null,updatedAt:b.updatedAt||null})),
+  bilans:bl.map(b=>({semaine:b.semaine,lundi:b.lundi,joursTenus:b.joursTenus??null,energie:b.energie??null,faim:b.faim??null,sommeil:b.sommeil??null,ressenti:b.ressenti||null,mot:b.mot||'',poids:null,taille:null,updatedAt:b.updatedAt||null})),
   mesuresIncluses:!!withMeasures,
+  mesures:withMeasures?[...D.mesures].sort((a,b)=>a.date<b.date?-1:1).map(x=>({date:x.date,poids:x.poids??null,taille:x.taille??null,cycle:x.cycle||null})):[],
   habitudes:e?e.habitudes.map(h=>({id:h.id,S1:(D.hab[h.id]||{})[1]||null,S6:(D.hab[h.id]||{})[6]||null,S12:(D.hab[h.id]||{})[12]||null})):[],
   portions:{cibles:D.t||null,semaines:mons.map(m=>T.portionsWeek(D,m))}};
  const nm=slug(D.name)||'participant';
@@ -399,7 +417,7 @@ function vSet(){const t=D.t||{p:0,v:0,c:0,f:0};
 // ---------- Rendu ----------
 function render(){const a=$('app');
  if(view==='prog'){const needSetup=!D.name;
-  a.innerHTML=needSetup?head('<div class="day"><h1 style="text-align:left">Mon bilan</h1></div>')+vSetup():`<div class="seg" style="padding-top:calc(12px + env(safe-area-inset-top))"><button type="button" class="${sub==='bilan'?'on':''}" data-sub="bilan">Bilan</button><button type="button" class="${sub==='av'?'on':''}" data-sub="av">Mon avancement</button></div>`+(sub==='av'?vAvanc():vBilan())}
+  a.innerHTML=needSetup?head('<div class="day"><h1 style="text-align:left">Mon bilan</h1></div>')+vSetup():`<div class="seg" style="padding-top:calc(12px + env(safe-area-inset-top))"><button type="button" class="${sub==='bilan'?'on':''}" data-sub="bilan">Bilan</button><button type="button" class="${sub==='mes'?'on':''}" data-sub="mes">Mesures</button><button type="button" class="${sub==='av'?'on':''}" data-sub="av">Avancement</button></div>`+(sub==='av'?vAvanc():sub==='mes'?vMes():vBilan())}
  else a.innerHTML=view==='day'?vDay():view==='week'?vWeek():vSet();
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
@@ -424,6 +442,13 @@ function render(){const a=$('app');
  a.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>pick('joursTenus',+b.dataset.j));
  a.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>pick(b.dataset.s,+b.dataset.v));
  a.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>pick('ressenti',b.dataset.r));
+ on('m_add',()=>{const d=$('m_d').value||today(),p=numIn('m_p'),t=numIn('m_t'),c=$('m_c').value||null;
+  if(d>today()){toast('La date ne peut pas être dans le futur');return}
+  if(p==null&&t==null){toast('Indique un poids ou un tour de taille');return}
+  if(Number.isNaN(p)||(p!=null&&(p<30||p>250))){toast('Poids : un nombre en kg, par ex. 72,5');return}
+  if(Number.isNaN(t)||(t!=null&&(t<40||t>200))){toast('Tour de taille : un nombre en cm, par ex. 84');return}
+  D.mesures.push({id:newId(),date:d,poids:p,taille:t,cycle:c});save();toast('Mesure ajoutée');render()});
+ a.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=()=>{D.mesures=D.mesures.filter(x=>x.id!==b.dataset.mdel);save();render()});
  on('b_defiOk',()=>{const v=$('b_defi').value.trim();if(!v)return;keepInputs();D.ch[bWeek]=v.slice(0,140);save();render()});
  on('b_save',()=>{keepInputs();if(saveBilan()){toast('Bilan enregistré');render()}});
  on('b_send',async()=>{const inc=$('b_inc').checked;keepInputs();if(saveBilan()){render();await sendToCoach(inc)}});
