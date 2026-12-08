@@ -213,12 +213,16 @@ const hasData=()=>Object.keys(D.days).length+Object.keys(D.bilans).length>0;
 const backupLate=()=>hasData()&&(!D.lastBackup||T.daysBetween(D.lastBackup.slice(0,10),today())>=28);
 
 let view='day',cur=today(),sub='bilan',bWeek=null;
+// Modification des portions et accès au calculateur : réservés à la coach (code dissuasif, vérifié par empreinte).
+const COACH_H='f85930085dc111807ca955b4573620de59c0984f657a6d858ae6e3d001348470',CALC='https://www.thehomegym1410.com/calculateur-de-portions';
+let coachOk=false,coachAsk=false;
+async function sha(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('thg-track:'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function ring(p,size){const R=40,L=2*Math.PI*R,v=p==null?0:p;return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(251,249,245,.15)" stroke-width="12"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="#cbb081" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(v*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-family="Jost,sans-serif" font-size="22" font-weight="600" fill="#fbf9f5">${p==null?'–':Math.round(v*100)+'%'}</text></svg>`}
 function head(inner){return `<header class="top"><div class="brand"><b>TheHomeGym1410</b><span>Suivi portions</span></div>${inner}</header>`}
 const installCard=`<div class="card"><h3>Installer sur ton téléphone</h3><p class="note" style="margin:0"><b>iPhone</b> : dans Safari, bouton Partager puis « Sur l'écran d'accueil ».<br><b>Android</b> : dans Chrome, menu ⋮ puis « Installer l'application ».</p></div>`;
 
 // ---------- Aujourd'hui ----------
-function vWelcome(){return head('<div class="day"><h1 style="text-align:left">Bienvenue</h1></div>')+`<main><div class="welcome"><h2>Tes portions, au quotidien</h2><p>Ce suivi se règle avec le lien ou le QR code que ta coach t'a donné à la fin de ton calcul de portions. Ouvre ce lien sur ce téléphone et tout se règle tout seul.</p><p class="note">Tu peux aussi entrer tes portions à la main dans Réglages. Tu participes à Nutrition 102 ? Va dans l'onglet Bilan.</p><div class="acts"><button type="button" class="btn" data-go="set">Entrer mes portions</button></div>${installCard.replace('class="card"','class="card" style="margin-top:22px"')}</div></main>`}
+function vWelcome(){return head('<div class="day"><h1 style="text-align:left">Bienvenue</h1></div>')+`<main><div class="welcome"><h2>Tes portions, au quotidien</h2><p>Ce suivi se règle avec le lien ou le QR code que ta coach t'a donné à la fin de ton calcul de portions. Ouvre ce lien sur ce téléphone et tout se règle tout seul.</p><p class="note">Pas de lien ? Ta coach peut aussi régler tes portions directement dans Réglages. Tu participes à Nutrition 102 ? Va dans l'onglet Bilan.</p><div class="acts"><button type="button" class="btn" data-go="set">Réglages</button></div>${installCard.replace('class="card"','class="card" style="margin-top:22px"')}</div></main>`}
 function vDay(){if(!D.t)return vWelcome();
  const t=tOf(cur)||{},r=D.days[cur]||{p:0,v:0,c:0,f:0},sc=dayScore(cur),isT=cur===today();
  const msg=sc==null?'Touche + à chaque portion mangée.':sc>=.9?'Excellente journée, tu es dans le plan.':sc>=.75?'Belle régularité, continue comme ça.':'Chaque portion notée compte. On vise la régularité, pas la perfection.';
@@ -378,8 +382,14 @@ function vSet(){const t=D.t||{p:0,v:0,c:0,f:0};
  <div class="row"><label for="ini">Initiale du nom</label><input id="ini" value="${esc(D.initiale)}" maxlength="2"></div>
  <div class="row"><label for="edc">Code édition</label><input id="edc" style="width:120px;text-transform:uppercase" value="${esc(D.edition||'')}" placeholder="aucun"></div>
  ${ED()?`<p class="note" style="margin:0">${esc(ED().nom)} · coach : ${esc(ED().coach)}</p>`:''}</div>
- <div class="card"><h3>Mes portions par jour</h3><p class="note" style="margin:0 0 4px">Normalement réglées par le lien de ta coach. Un changement s'applique à partir d'aujourd'hui, les jours passés gardent leurs cibles.</p>
- ${FAM.map(([k,,lab,sub])=>`<div class="row"><label for="t_${k}">${lab} <span class="note">${sub}</span></label><input id="t_${k}" type="number" inputmode="numeric" min="0" max="20" value="${t[k]}"></div>`).join('')}</div>
+ <div class="card"><h3>Mes portions par jour</h3>${coachOk?`<p class="note" style="margin:0 0 4px">Mode coach. Un changement s'applique à partir d'aujourd'hui, les jours passés gardent leurs cibles.</p>
+ ${FAM.map(([k,,lab,sub])=>`<div class="row"><label for="t_${k}">${lab} <span class="note">${sub}</span></label><input id="t_${k}" type="number" inputmode="numeric" min="0" max="20" value="${t[k]}"></div>`).join('')}
+ <div class="acts"><a class="btn gh" href="${CALC}" target="_blank" rel="noopener" style="text-decoration:none">Recalculer avec le calculateur</a></div>
+ <p class="note" style="margin:8px 0 0">Après le calcul, scanne le nouveau QR code ou ouvre le nouveau lien sur ce téléphone : les portions se mettent à jour toutes seules.</p>`
+ :`<p style="margin:0 0 6px;font-size:16px">${D.t?`<b>${D.t.p}</b> paumes · <b>${D.t.v}</b> poings · <b>${D.t.c}</b> mains en coupe · <b>${D.t.f}</b> pouces`:'<span class="note">Pas encore réglées.</span>'}</p>
+ <p class="note" style="margin:0 0 8px">Tes portions sont fixées par ta coach. Pour les recalculer ou les modifier, demande-lui.</p>
+ <div id="coachBox" class="${coachAsk?'':'hide'}"><div class="row" style="margin:0"><label for="coachCode">Code coach</label><input id="coachCode" type="password" inputmode="numeric" autocomplete="off" maxlength="10" style="width:120px"></div><div class="acts"><button type="button" class="btn" id="coachOk">Valider</button></div></div>
+ ${coachAsk?'':'<button type="button" class="btn gh" id="coachAskBtn">Recalculer / modifier (coach)</button>'}`}</div>
  <div class="acts" style="margin:0 0 14px"><button type="button" class="btn" id="saveT">Enregistrer</button></div>
  <div class="card"><h3>Mes données</h3><p class="note" style="margin:0">Ton suivi reste uniquement sur ce téléphone. Sauvegarde-le pour pouvoir le restaurer sur un nouveau téléphone ou navigateur.${D.lastBackup?` Dernière sauvegarde : ${esc(fmtShort(D.lastBackup.slice(0,10)))}.`:''}</p>
  <div class="acts"><button type="button" class="btn gh" data-backup>Sauvegarder mes données</button><button type="button" class="btn gh" id="imp">Restaurer</button><input type="file" id="impF" accept="application/json,.json" class="hide"></div></div>
@@ -421,15 +431,17 @@ function render(){const a=$('app');
  on('shareAv',shareAvancement);
  a.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{const h=b.dataset.h,p=b.dataset.p;D.hab[h]=D.hab[h]||{};D.hab[h][p]=D.hab[h][p]===b.dataset.l?null:b.dataset.l;save();render()});
  // réglages
- on('saveT',()=>{const t={};for(const[k]of FAM){const v=Math.round(+$('t_'+k).value);t[k]=Number.isFinite(v)?Math.min(20,Math.max(0,v)):0}
+ on('saveT',()=>{let t=D.t;if(coachOk&&$('t_p')){t={};for(const[k]of FAM){const v=Math.round(+$('t_'+k).value);t[k]=Number.isFinite(v)?Math.min(20,Math.max(0,v)):0}}
   const c=$('edc').value.trim().toUpperCase();if(c&&!T.edition(c)){toast(`Code « ${c} » inconnu`);return}
-  D.t=t;D.name=$('nm').value.trim().slice(0,40);D.initiale=$('ini').value.trim().slice(0,2).toUpperCase();D.edition=c||null;const td=D.days[today()];if(td)td.t={...t};save();toast('Enregistré');view='day';cur=today();render()});
+  D.t=t;D.name=$('nm').value.trim().slice(0,40);D.initiale=$('ini').value.trim().slice(0,2).toUpperCase();D.edition=c||null;const td=D.days[today()];if(td&&t)td.t={...t};coachOk=false;coachAsk=false;save();toast('Enregistré');view='day';cur=today();render()});
+ on('coachAskBtn',()=>{coachAsk=true;render();const c=$('coachCode');if(c)c.focus()});
+ on('coachOk',async()=>{const v=$('coachCode').value.trim();if(await sha(v)===COACH_H){coachOk=true;coachAsk=false;render();toast('Mode coach activé')}else{toast('Code incorrect');$('coachCode').value=''}});
  on('imp',()=>$('impF').click());
  const f=$('impF');if(f)f.onchange=()=>{const file=f.files[0];if(!file)return;file.text().then(tx=>{const o=JSON.parse(tx);if(!o||typeof o.days!=='object')throw 0;const keep=D.id;D=normalize(o);if(!o.id)D.id=keep;save();toast('Suivi restauré');view='day';render()}).catch(()=>toast("Ce fichier n'est pas une sauvegarde du suivi"))};
  on('wipe',()=>$('wipeQ').classList.remove('hide'));
  on('wipeY',()=>{D=blank();save();toast('Suivi effacé');view='day';render()});
 }
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;if(view==='day')cur=today();render();window.scrollTo({top:0})});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.v!=='set'){coachOk=false;coachAsk=false}view=b.dataset.v;if(view==='day')cur=today();render();window.scrollTo({top:0})});
 window.addEventListener('hashchange',()=>{readHash();render()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&render.last!==today()){if(view==='day')cur=today();render()}render.last=today()});
 load();readHash();render.last=today();render();
